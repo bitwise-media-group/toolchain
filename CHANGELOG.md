@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.3.1](https://github.com/bitwise-media-group/toolchain/compare/v4.3.0...v4.3.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **deps:** update dependency github:bitwise-media-group/patchy to v0.16.1 ([#295](https://github.com/bitwise-media-group/toolchain/issues/295)) ([d0e9d1f](https://github.com/bitwise-media-group/toolchain/commit/d0e9d1feb49502e24c1e862d090cb4feeece7f27))
+
 ## [4.3.0](https://github.com/bitwise-media-group/toolchain/compare/v4.2.0...v4.3.0) (2026-11-29)
 
 
