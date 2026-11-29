@@ -885,38 +885,38 @@ url_api = "https://api.github.com/repos/bitwise-media-group/patchy/releases/asse
 provenance = "github-attestations"
 
 [[tools."github:controlplaneio-fluxcd/flux-operator"]]
-version = "0.63.1"
+version = "0.64.0"
 backend = "github:controlplaneio-fluxcd/flux-operator"
-specifiers = ["v0.63.1"]
+specifiers = ["v0.64.0"]
 
 [tools."github:controlplaneio-fluxcd/flux-operator"."platforms.linux-arm64"]
-checksum = "sha256:0b0422de327f8efa8d83c04ac4bc2c7e567706867dfbf554179caaefd7a7d5dc"
-url = "https://github.com/controlplaneio-fluxcd/flux-operator/releases/download/v0.63.1/flux-operator_0.63.1_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/controlplaneio-fluxcd/flux-operator/releases/assets/778900321"
+checksum = "sha256:0eccc9ea5f889b6581c3ec5878f74df1345e111b68e5e0ab8642d68319d1e61e"
+url = "https://github.com/controlplaneio-fluxcd/flux-operator/releases/download/v0.64.0/flux-operator_0.64.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/controlplaneio-fluxcd/flux-operator/releases/assets/795873610"
 provenance = "github-attestations"
 
 [tools."github:controlplaneio-fluxcd/flux-operator"."platforms.linux-arm64-musl"]
-checksum = "sha256:0b0422de327f8efa8d83c04ac4bc2c7e567706867dfbf554179caaefd7a7d5dc"
-url = "https://github.com/controlplaneio-fluxcd/flux-operator/releases/download/v0.63.1/flux-operator_0.63.1_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/controlplaneio-fluxcd/flux-operator/releases/assets/778900321"
+checksum = "sha256:0eccc9ea5f889b6581c3ec5878f74df1345e111b68e5e0ab8642d68319d1e61e"
+url = "https://github.com/controlplaneio-fluxcd/flux-operator/releases/download/v0.64.0/flux-operator_0.64.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/controlplaneio-fluxcd/flux-operator/releases/assets/795873610"
 provenance = "github-attestations"
 
 [tools."github:controlplaneio-fluxcd/flux-operator"."platforms.linux-x64"]
-checksum = "sha256:7b714410401138cc1e7ceee34656f9b740b8347827870692d5bf5bac0cea6585"
-url = "https://github.com/controlplaneio-fluxcd/flux-operator/releases/download/v0.63.1/flux-operator_0.63.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/controlplaneio-fluxcd/flux-operator/releases/assets/778900326"
+checksum = "sha256:003ea10201e5151f9e8df42bf78738bf3ef14f9afaa1e357417b024d0b6cc8ae"
+url = "https://github.com/controlplaneio-fluxcd/flux-operator/releases/download/v0.64.0/flux-operator_0.64.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/controlplaneio-fluxcd/flux-operator/releases/assets/795873604"
 provenance = "github-attestations"
 
 [tools."github:controlplaneio-fluxcd/flux-operator"."platforms.linux-x64-musl"]
-checksum = "sha256:7b714410401138cc1e7ceee34656f9b740b8347827870692d5bf5bac0cea6585"
-url = "https://github.com/controlplaneio-fluxcd/flux-operator/releases/download/v0.63.1/flux-operator_0.63.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/controlplaneio-fluxcd/flux-operator/releases/assets/778900326"
+checksum = "sha256:003ea10201e5151f9e8df42bf78738bf3ef14f9afaa1e357417b024d0b6cc8ae"
+url = "https://github.com/controlplaneio-fluxcd/flux-operator/releases/download/v0.64.0/flux-operator_0.64.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/controlplaneio-fluxcd/flux-operator/releases/assets/795873604"
 provenance = "github-attestations"
 
 [tools."github:controlplaneio-fluxcd/flux-operator"."platforms.macos-arm64"]
-checksum = "sha256:cdb70b08d45bd2b1a87122994e737311effa67190a1fc69b7ea23fb6d1a298f7"
-url = "https://github.com/controlplaneio-fluxcd/flux-operator/releases/download/v0.63.1/flux-operator_0.63.1_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/controlplaneio-fluxcd/flux-operator/releases/assets/778900324"
+checksum = "sha256:47de2e99c199c7922a8d14a4ea5ff7f3227b94617b7bf188c6143b31e87680d2"
+url = "https://github.com/controlplaneio-fluxcd/flux-operator/releases/download/v0.64.0/flux-operator_0.64.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/controlplaneio-fluxcd/flux-operator/releases/assets/795873609"
 provenance = "github-attestations"
 
 [[tools."github:google/addlicense"]]
