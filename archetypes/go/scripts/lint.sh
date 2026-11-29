@@ -2,9 +2,12 @@
 # Copyright 2026 BitWise Media Group Ltd
 # SPDX-License-Identifier: MIT
 #
-# Check-mode static analysis, once per GOOS in the goos knob: golangci-lint
-# and govulncheck both type-check the build for the GOOS they run under, so a
-# platform-specific file is only analysed when that platform is in the list.
+# Check-mode static analysis, once per GOOS in the goos knob: go fix -diff,
+# golangci-lint and govulncheck all type-check the build for the GOOS they run
+# under, so a platform-specific file is only analysed when that platform is in
+# the list. go fix -diff prints the modernizations `make fmt` would apply (the
+# pinned Go's analyzers, as gopls offers them) and fails while any is
+# outstanding; TOOLCHAIN_GO_FIX_FLAGS (the go_fix_flags knob) tunes which.
 # Every configured platform runs before the script exits, so one gate reports
 # every platform's findings; the exit code is the first failure.
 #
@@ -18,9 +21,14 @@ host_goos="$(GOOS='' go env GOHOSTOS)"
 goos_list="${GOOS:-${TOOLCHAIN_GOOS:-}}"; goos_list="${goos_list:-$host_goos}"
 unset GOOS
 
+fix_flags="${TOOLCHAIN_GO_FIX_FLAGS:-}"
+
 status=0
 for os in $goos_list; do
   echo "==> lint (GOOS=$os)"
+  # fix_flags is a flag list: word splitting is intended.
+  # shellcheck disable=SC2086
+  GOOS="$os" go fix -diff $fix_flags ./... || status=$?
   GOOS="$os" golangci-lint run || status=$?
   GOOS="$os" govulncheck ./... || status=$?
 done

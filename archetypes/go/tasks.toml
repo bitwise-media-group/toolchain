@@ -18,7 +18,7 @@
 # it.
 #
 # Structural knobs come from [vars] in the consumer's root mise.toml (app,
-# app_pkg, build_tags, version_pkg, goos); per-invocation values (VERSION,
+# app_pkg, build_tags, version_pkg, goos, go_fix_flags); per-invocation values (VERSION,
 # COMMIT, DATE, LDFLAGS, MODULE, FUZZ, FUZZTIME, FUZZ_PKG, GOOS) are environment variables
 # with defaults computed inside the scripts — `make build VERSION=x` still
 # works because make exports command-line variables to recipe subshells, and
@@ -38,19 +38,23 @@ description = "tidy the go module graph"
 dir = "{{cwd}}"
 run = ["rm -f go.sum", "go mod tidy"]
 
-# Auto-fix pass wired into the `fmt` rollup.
+# Auto-fix pass wired into the `fmt` rollup: gofmt, then go fix (the pinned
+# Go's modernize analyzers: errors.AsType, range-over-int, slices and strings
+# helpers, ... — the quick fixes gopls offers, so the editor and the gate
+# agree), then golangci-lint's own fixes. go_fix_flags tunes go fix.
 [go-fmt]
 hide = true
 dir = "{{cwd}}"
-run = ["go fmt ./...", "golangci-lint run --fix"]
+run = ["go fmt ./...", "go fix {{vars.go_fix_flags}} ./...", "golangci-lint run --fix"]
 
-# Check-mode pass wired into the `lint` rollup: golangci-lint + govulncheck
-# once per GOOS in the goos knob (see scripts/lint.sh). govulncheck stays here
-# (not only in CI) so the local lint gate and the CI gate check the same things.
+# Check-mode pass wired into the `lint` rollup: go fix -diff (fails while a
+# modernization is outstanding), golangci-lint and govulncheck, once per GOOS
+# in the goos knob (see scripts/lint.sh). govulncheck stays here (not only in
+# CI) so the local lint gate and the CI gate check the same things.
 [go-lint]
 hide = true
 dir = "{{cwd}}"
-env = { TOOLCHAIN_GOOS = "{{vars.goos}}" }
+env = { TOOLCHAIN_GOOS = "{{vars.goos}}", TOOLCHAIN_GO_FIX_FLAGS = "{{vars.go_fix_flags}}" }
 run = "{{config_root}}/.mise/archetypes/go/scripts/lint.sh"
 
 # gotestsum + race detector + coverage profile → coverage/ on the host's GOOS,

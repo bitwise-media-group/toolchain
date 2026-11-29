@@ -21,6 +21,7 @@ them. Task files reference them as `{{vars.name}}` and pass them to scripts as e
 | `build_tags`           | empty                               | go                | Extra build tags, for example `withui`.                                         |
 | `version_pkg`          | empty (`<module>/internal/version`) | go                | Package declaring `Version`, `Commit` and `BuildDate`.                          |
 | `goos`                 | empty (host GOOS)                   | go                | Space-separated GOOS list that `lint` and `test` cover.                         |
+| `go_fix_flags`         | empty (every analyzer)              | go                | Extra `go fix` flags for `fmt` and `lint`, e.g. `-omitzero=false`.              |
 | `node_package_manager` | empty (auto-detect)                 | node              | `npm`, `pnpm` or `bun`.                                                         |
 | `node_install_flags`   | `--ignore-scripts`                  | node              | Flags for the locked install. An action repo sets `""`.                         |
 | `npm_ci_flags`         | unset                               | node              | **Deprecated.** npm-only install flags; win over `node_install_flags` when set. |

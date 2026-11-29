@@ -47,8 +47,8 @@ Defined in `archetypes/go/tasks.toml`. Every task runs in the invoking directory
 | Task       | Hidden | Runs                                                                         |
 | ---------- | ------ | ---------------------------------------------------------------------------- |
 | `tidy`     |        | `rm -f go.sum`, then `go mod tidy`.                                          |
-| `go-fmt`   | yes    | `go fmt ./...`, then `golangci-lint run --fix`.                              |
-| `go-lint`  | yes    | `scripts/lint.sh`: golangci-lint and govulncheck per GOOS.                   |
+| `go-fmt`   | yes    | `go fmt ./...`, `go fix ./...`, then `golangci-lint run --fix`.              |
+| `go-lint`  | yes    | `scripts/lint.sh`: `go fix -diff`, golangci-lint and govulncheck per GOOS.   |
 | `go-test`  | yes    | `scripts/test.sh`: gotestsum `-race`, coverage, compile-only per extra GOOS. |
 | `go-build` | yes    | `scripts/build.sh`: `go build -trimpath` with version ldflags.               |
 | `snapshot` |        | `goreleaser release --snapshot --clean --skip=sign,notarize`.                |

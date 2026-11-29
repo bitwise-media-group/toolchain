@@ -191,6 +191,12 @@ version_pkg = ""
 # (cross-compiled tests cannot execute). GOOS in the environment overrides per
 # invocation (`make test GOOS=windows`).
 goos = ""
+# go: extra flags for go fix, which fmt runs to apply and lint runs with -diff
+# to check the pinned Go's modernize analyzers (`go tool fix help` lists them;
+# they are the quick fixes gopls offers). Empty = every analyzer. Turn one off
+# with -NAME=false (e.g. go_fix_flags = "-omitzero=false"), or run only some
+# with -NAME.
+go_fix_flags = ""
 # node: package manager — npm, pnpm or bun. Empty = auto-detect from
 # package.json "packageManager", then the lockfile, then npm. Set it when a
 # repo carries lockfiles from more than one manager. NODE_PACKAGE_MANAGER in

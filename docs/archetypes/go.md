@@ -36,18 +36,18 @@ golangci-lint, override `"aqua:golangci/golangci-lint"` in the root `[tools]`.
 
 ## Tasks
 
-| Task       | What it does                                                                                        |
-| ---------- | --------------------------------------------------------------------------------------------------- |
-| `fmt`      | `go fmt ./...` and `golangci-lint run --fix`, then prose format, then license headers.              |
-| `lint`     | license check, golangci-lint + govulncheck per GOOS, containers, shell, workflows, prose.           |
-| `test`     | gotestsum with `-race -covermode=atomic`, writing `coverage/coverage.out` and `coverage/junit.xml`. |
-| `build`    | `CGO_ENABLED=0 go build -trimpath` with version metadata stamped in via `-ldflags`.                 |
-| `ci`       | `lint`, `test`, `build`, `docs-build`.                                                              |
-| `pr`       | `tidy`, `fmt`, `lint`, `test`, `build`, `docs-build`, `commit`.                                     |
-| `tidy`     | Delete `go.sum`, then `go mod tidy`.                                                                |
-| `fuzz`     | Fuzz one target (`FUZZ`, `FUZZTIME`, `FUZZ_PKG`).                                                   |
-| `snapshot` | `goreleaser release --snapshot --clean --skip=sign,notarize`.                                       |
-| `release`  | `goreleaser release --clean`. Needs a `vX.Y.Z` tag and credentials.                                 |
+| Task       | What it does                                                                                               |
+| ---------- | ---------------------------------------------------------------------------------------------------------- |
+| `fmt`      | `go fmt ./...`, `go fix ./...` and `golangci-lint run --fix`, then prose format, then license headers.     |
+| `lint`     | license check, `go fix -diff` + golangci-lint + govulncheck per GOOS, containers, shell, workflows, prose. |
+| `test`     | gotestsum with `-race -covermode=atomic`, writing `coverage/coverage.out` and `coverage/junit.xml`.        |
+| `build`    | `CGO_ENABLED=0 go build -trimpath` with version metadata stamped in via `-ldflags`.                        |
+| `ci`       | `lint`, `test`, `build`, `docs-build`.                                                                     |
+| `pr`       | `tidy`, `fmt`, `lint`, `test`, `build`, `docs-build`, `commit`.                                            |
+| `tidy`     | Delete `go.sum`, then `go mod tidy`.                                                                       |
+| `fuzz`     | Fuzz one target (`FUZZ`, `FUZZTIME`, `FUZZ_PKG`).                                                          |
+| `snapshot` | `goreleaser release --snapshot --clean --skip=sign,notarize`.                                              |
+| `release`  | `goreleaser release --clean`. Needs a `vX.Y.Z` tag and credentials.                                        |
 
 ### Build metadata
 
@@ -77,14 +77,29 @@ Set `goos` to a space-separated GOOS list for a cross-platform CLI:
 goos = "linux darwin windows"
 ```
 
-- **`lint`** runs golangci-lint and govulncheck once per entry, because both type-check the build for the GOOS they run
-  under. A platform-specific file is only analysed when its platform is in the list. Every platform runs before the task
-  exits, so one gate reports every platform's findings.
+- **`lint`** runs `go fix -diff`, golangci-lint and govulncheck once per entry, because all three type-check the build
+  for the GOOS they run under. A platform-specific file is only analysed when its platform is in the list. Every
+  platform runs before the task exits, so one gate reports every platform's findings.
 - **`test`** runs the full suite on the host's GOOS, plus a compile-only `go test -c` pass for every other entry, since
   cross-compiled test binaries can't execute. That still fails on a platform-specific test file that no longer builds.
 
 Empty (the default) means the host's GOOS only. `GOOS` in the environment overrides the list per run:
 `make test GOOS=windows`.
+
+### Modernizations
+
+`fmt` runs `go fix ./...`, which applies the pinned Go's modernize analyzers: the same quick fixes gopls offers in the
+editor, such as replacing `errors.As` with `errors.AsType[T]`, three-clause loops with range-over-int, and hand-written
+loops with `slices` and `strings` helpers. `go tool fix help` lists them. `lint` runs `go fix -diff ./...`, which prints
+what `fmt` would change and fails while anything is outstanding, so code the editor would flag never passes the gate.
+
+The analyzers track the repo's own `go` pin, so a Go upgrade can bring new findings; run `make fmt` after bumping it. To
+turn one analyzer off, or run only some, set `go_fix_flags`:
+
+```toml
+[vars]
+go_fix_flags = "-omitzero=false"
+```
 
 ### Fuzzing
 
