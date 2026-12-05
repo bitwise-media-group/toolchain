@@ -1,5 +1,20 @@
 # Changelog
 
+## [4.3.2](https://github.com/bitwise-media-group/toolchain/compare/v4.3.1...v4.3.2) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#301](https://github.com/bitwise-media-group/toolchain/issues/301)) ([9a4a800](https://github.com/bitwise-media-group/toolchain/commit/9a4a800800ecee0eb30081f3078f2dc4bbc06a27))
+* **deps:** update dependency aqua:astral-sh/uv to v0.13.12 ([#303](https://github.com/bitwise-media-group/toolchain/issues/303)) ([9c5f0ee](https://github.com/bitwise-media-group/toolchain/commit/9c5f0ee93c54a112c0690378be3fac1bba068833))
+* **deps:** update dependency aqua:hashicorp/terraform to v1.17.3 ([#305](https://github.com/bitwise-media-group/toolchain/issues/305)) ([026087d](https://github.com/bitwise-media-group/toolchain/commit/026087d5fcb580002b91b90b1c30720dd9ccc74d))
+* **deps:** update dependency aqua:jdx/fnox to v1.51.0 ([#306](https://github.com/bitwise-media-group/toolchain/issues/306)) ([a67a6b4](https://github.com/bitwise-media-group/toolchain/commit/a67a6b4b14b5732dd157f338422efd6763e40701))
+* **deps:** update dependency aqua:pnpm/pnpm to v12.24.0 ([#297](https://github.com/bitwise-media-group/toolchain/issues/297)) ([c38bdfd](https://github.com/bitwise-media-group/toolchain/commit/c38bdfd7c87043ee2c799385018de323f85d609d))
+* **deps:** update dependency aqua:pnpm/pnpm to v12.25.1 ([#300](https://github.com/bitwise-media-group/toolchain/issues/300)) ([aceba12](https://github.com/bitwise-media-group/toolchain/commit/aceba12e863264a5a2abeb187d8154d6a431074f))
+* **deps:** update dependency aqua:pnpm/pnpm to v12.26.0 ([#304](https://github.com/bitwise-media-group/toolchain/issues/304)) ([2a160f6](https://github.com/bitwise-media-group/toolchain/commit/2a160f6423de934ed7ccbaf14beefaab1fb890d2))
+* **deps:** update dependency github:bitwise-media-group/patchy to v0.16.3 ([#302](https://github.com/bitwise-media-group/toolchain/issues/302)) ([501c124](https://github.com/bitwise-media-group/toolchain/commit/501c12408485a04d9426c3b1b70c8034287315b5))
+* **deps:** update dependency github:controlplaneio-fluxcd/flux-operator to v0.64.0 ([#298](https://github.com/bitwise-media-group/toolchain/issues/298)) ([500b838](https://github.com/bitwise-media-group/toolchain/commit/500b83846c40feb1f717cf7bd209ac70d7cdac16))
+
 ## [4.3.1](https://github.com/bitwise-media-group/toolchain/compare/v4.3.0...v4.3.1) (2026-11-29)
 
 
