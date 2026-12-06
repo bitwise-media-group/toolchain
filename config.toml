@@ -138,7 +138,7 @@ minimum_release_age_excludes = [
 
 "github:google/addlicense" = "1.2.0"
 
-"aqua:koalaman/shellcheck" = "0.11.0"
+"aqua:koalaman/shellcheck" = "0.12.0"
 "aqua:rhysd/actionlint" = "1.7.12"
 "aqua:zizmorcore/zizmor" = "1.33.1"
 "aqua:anchore/grype" = { version = "0.122.1", lazy = true, lazy_bins = "grype" }
