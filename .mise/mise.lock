@@ -986,31 +986,31 @@ backend = "npm:markdownlint-cli2"
 specifiers = ["0.24.2"]
 
 [[tools.python]]
-version = "3.15.2"
+version = "3.15.3"
 backend = "core:python"
-specifiers = ["3.15.2"]
+specifiers = ["3.15.3"]
 
 [tools.python."platforms.linux-arm64"]
-checksum = "sha256:0f23351c03b39beb880de668976074fcc3c082d9c3b03d0b43185632b2b270a0"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2+20261026-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz"
+checksum = "sha256:8f292c00405873aac5dcd34bec8ca8899a4598557f124935e50f4f34910c68e3"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261210/cpython-3.15.3+20261210-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-arm64-musl"]
-checksum = "sha256:2996760114a56a9cbe9111f8a55e8a2e67735c1ff5b5da1bbdedf06ccc26dbb4"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2+20261026-aarch64-unknown-linux-musl-install_only_stripped.tar.gz"
+checksum = "sha256:3f08dffee55dc93859b394f74e106190e470886d1935ed04cfd8730a4216f40b"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261210/cpython-3.15.3+20261210-aarch64-unknown-linux-musl-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-x64"]
-checksum = "sha256:7b03163a980c607ba8194709d4a4086735a7a9c488cc475b098157306927b36b"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2+20261026-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+checksum = "sha256:b4537405b72db09a0426816df3e9b5ff8ba137de06cca0b81c58c64bbf083c27"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261210/cpython-3.15.3+20261210-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-x64-musl"]
-checksum = "sha256:9723f525ec21a52e5e3b18165ad3d553f1af38aba76125ddae25b156ed9c9202"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2+20261026-x86_64-unknown-linux-musl-install_only_stripped.tar.gz"
+checksum = "sha256:b35dc0e368e7c6274aa24e1f444f1bd318f8513e04a6538a803b965198499c8a"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261210/cpython-3.15.3+20261210-x86_64-unknown-linux-musl-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.macos-arm64"]
-checksum = "sha256:1b1b03fca8aa351698403f3d100ee83db7a5d99748fc7707681ac31a6a846ad9"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2+20261026-aarch64-apple-darwin-install_only_stripped.tar.gz"
+checksum = "sha256:5d75fe92c02d180e277a44a474bef6048480c8c55f13533498c356b9bc0c5a94"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261210/cpython-3.15.3+20261210-aarch64-apple-darwin-install_only_stripped.tar.gz"
 provenance = "github-attestations"
