@@ -1,5 +1,33 @@
 # Changelog
 
+## [4.3.2](https://github.com/bitwise-media-group/toolchain/compare/v4.3.1...v4.3.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#301](https://github.com/bitwise-media-group/toolchain/issues/301)) ([9a4a800](https://github.com/bitwise-media-group/toolchain/commit/9a4a800800ecee0eb30081f3078f2dc4bbc06a27))
+* **deps:** lock file maintenance ([#311](https://github.com/bitwise-media-group/toolchain/issues/311)) ([7822d22](https://github.com/bitwise-media-group/toolchain/commit/7822d228e6a03d4e558327d9ef9c42b6de1773d6))
+* **deps:** update dependency aqua:astral-sh/uv to v0.13.12 ([#303](https://github.com/bitwise-media-group/toolchain/issues/303)) ([9c5f0ee](https://github.com/bitwise-media-group/toolchain/commit/9c5f0ee93c54a112c0690378be3fac1bba068833))
+* **deps:** update dependency aqua:astral-sh/uv to v0.13.13 ([#309](https://github.com/bitwise-media-group/toolchain/issues/309)) ([6c0fa09](https://github.com/bitwise-media-group/toolchain/commit/6c0fa09fe8cea8c1ff57478ae5e5214082d2e968))
+* **deps:** update dependency aqua:goreleaser/goreleaser to v2.20.4 ([#308](https://github.com/bitwise-media-group/toolchain/issues/308)) ([133ebcc](https://github.com/bitwise-media-group/toolchain/commit/133ebccefe95aa66b21f466c96fd3cc1dabd3752))
+* **deps:** update dependency aqua:goreleaser/goreleaser to v2.20.5 ([#312](https://github.com/bitwise-media-group/toolchain/issues/312)) ([de366be](https://github.com/bitwise-media-group/toolchain/commit/de366beeb4e5d3d4b72803b5b87c00afcf60b459))
+* **deps:** update dependency aqua:hadolint/hadolint to v2.16.1 ([#318](https://github.com/bitwise-media-group/toolchain/issues/318)) ([3a1748a](https://github.com/bitwise-media-group/toolchain/commit/3a1748aafb8c0453e62363178bbd368412e1ef74))
+* **deps:** update dependency aqua:hashicorp/terraform to v1.17.3 ([#305](https://github.com/bitwise-media-group/toolchain/issues/305)) ([026087d](https://github.com/bitwise-media-group/toolchain/commit/026087d5fcb580002b91b90b1c30720dd9ccc74d))
+* **deps:** update dependency aqua:helm/helm to v4.3.3 ([#316](https://github.com/bitwise-media-group/toolchain/issues/316)) ([e21c18f](https://github.com/bitwise-media-group/toolchain/commit/e21c18f1ae46a608c4caf51ced38ab4cd8ec571d))
+* **deps:** update dependency aqua:jdx/fnox to v1.51.0 ([#306](https://github.com/bitwise-media-group/toolchain/issues/306)) ([a67a6b4](https://github.com/bitwise-media-group/toolchain/commit/a67a6b4b14b5732dd157f338422efd6763e40701))
+* **deps:** update dependency aqua:jdx/fnox to v1.52.0 ([#319](https://github.com/bitwise-media-group/toolchain/issues/319)) ([ab69898](https://github.com/bitwise-media-group/toolchain/commit/ab698981fc6a7251c2d08cdd2bba3aa829ed9529))
+* **deps:** update dependency aqua:koalaman/shellcheck to v0.12.0 ([#307](https://github.com/bitwise-media-group/toolchain/issues/307)) ([b92530c](https://github.com/bitwise-media-group/toolchain/commit/b92530c852651ba8831d5c017f5d4bdc3edc140c))
+* **deps:** update dependency aqua:pnpm/pnpm to v12.24.0 ([#297](https://github.com/bitwise-media-group/toolchain/issues/297)) ([c38bdfd](https://github.com/bitwise-media-group/toolchain/commit/c38bdfd7c87043ee2c799385018de323f85d609d))
+* **deps:** update dependency aqua:pnpm/pnpm to v12.25.1 ([#300](https://github.com/bitwise-media-group/toolchain/issues/300)) ([aceba12](https://github.com/bitwise-media-group/toolchain/commit/aceba12e863264a5a2abeb187d8154d6a431074f))
+* **deps:** update dependency aqua:pnpm/pnpm to v12.26.0 ([#304](https://github.com/bitwise-media-group/toolchain/issues/304)) ([2a160f6](https://github.com/bitwise-media-group/toolchain/commit/2a160f6423de934ed7ccbaf14beefaab1fb890d2))
+* **deps:** update dependency aqua:pnpm/pnpm to v12.27.0 ([#310](https://github.com/bitwise-media-group/toolchain/issues/310)) ([93b4266](https://github.com/bitwise-media-group/toolchain/commit/93b42661e30a8d8f259c7be5da8f7d84d55b4b10))
+* **deps:** update dependency aqua:pnpm/pnpm to v12.28.0 ([#320](https://github.com/bitwise-media-group/toolchain/issues/320)) ([8971ab7](https://github.com/bitwise-media-group/toolchain/commit/8971ab7e3b75ba25a36c37c01bf0dda31d942f01))
+* **deps:** update dependency core:python to v3.15.3 ([#321](https://github.com/bitwise-media-group/toolchain/issues/321)) ([46265d5](https://github.com/bitwise-media-group/toolchain/commit/46265d57114eb1d1975f5954f225124040ada7a1))
+* **deps:** update dependency github:bitwise-media-group/patchy to v0.16.3 ([#302](https://github.com/bitwise-media-group/toolchain/issues/302)) ([501c124](https://github.com/bitwise-media-group/toolchain/commit/501c12408485a04d9426c3b1b70c8034287315b5))
+* **deps:** update dependency github:controlplaneio-fluxcd/flux-operator to v0.64.0 ([#298](https://github.com/bitwise-media-group/toolchain/issues/298)) ([500b838](https://github.com/bitwise-media-group/toolchain/commit/500b83846c40feb1f717cf7bd209ac70d7cdac16))
+* **deps:** update dependency github:controlplaneio-fluxcd/flux-operator to v0.64.1 ([#317](https://github.com/bitwise-media-group/toolchain/issues/317)) ([0f8810a](https://github.com/bitwise-media-group/toolchain/commit/0f8810aaaa36855d5103d93d91401dcab0dd220a))
+* **deps:** update dependency go to v1.27.5 ([#322](https://github.com/bitwise-media-group/toolchain/issues/322)) ([0b906c6](https://github.com/bitwise-media-group/toolchain/commit/0b906c6c15f26ae13c84eb7b8e6a98a91cf301cc))
+
 ## [4.3.1](https://github.com/bitwise-media-group/toolchain/compare/v4.3.0...v4.3.1) (2026-11-29)
 
 
