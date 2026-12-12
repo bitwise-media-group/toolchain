@@ -111,6 +111,11 @@
 [settings]
 lockfile = true
 locked = false
+# The platforms every lockfile records: the fleet builds and runs only on
+# Linux (x64 and arm64) and Apple-silicon macOS — no Windows, Intel Macs or
+# musl. Consumers load this file too, so their own `mise lock` resolves the
+# same set and has nothing to add to this library's lockfile.
+lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64"]
 minimum_release_age = "3d"
 # Exempt from the cooldown: our own first-party CLIs (a release we cut should
 # roll out immediately, not sit out a supply-chain delay meant for third

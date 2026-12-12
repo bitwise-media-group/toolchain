@@ -275,7 +275,9 @@ stage the unchanged link).
 To bump by hand: edit the pin in `config.toml` and run `mise lock`. Unauthenticated GitHub API calls can silently drop
 lockfile entries, so set `GITHUB_TOKEN` (e.g. `GITHUB_TOKEN="$(gh auth token)"`) first. **Never run `mise lock` or
 `mise upgrade` in a consumer repo**: the lockfile lives in this library, so a consumer-side re-lock writes into the
-submodule working tree.
+submodule working tree. Lockfiles record only `linux-x64`, `linux-arm64` and `macos-arm64` (`lockfile_platforms` in
+`config.toml`'s `[settings]`); consumers inherit the setting, so a repo that locks its own runtime pin resolves the same
+set and leaves this library's lockfile alone.
 
 ## Knobs
 
