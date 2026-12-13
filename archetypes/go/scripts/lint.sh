@@ -9,7 +9,8 @@
 # pinned Go's analyzers, as gopls offers them) and fails while any is
 # outstanding; TOOLCHAIN_GO_FIX_FLAGS (the go_fix_flags knob) tunes which.
 # Every configured platform runs before the script exits, so one gate reports
-# every platform's findings; the exit code is the first failure.
+# every platform's findings; the exit code is the first failure. govulncheck
+# runs through govulncheck.sh, which honours the repo's .govulncheck-accept.
 #
 # The knob arrives as TOOLCHAIN_GOOS (space-separated); GOOS in the environment
 # overrides it per invocation (`make lint GOOS=windows`, or a list). Empty =
@@ -30,6 +31,10 @@ for os in $goos_list; do
   # shellcheck disable=SC2086
   GOOS="$os" go fix -diff $fix_flags ./... || status=$?
   GOOS="$os" golangci-lint run || status=$?
-  GOOS="$os" govulncheck ./... || status=$?
 done
+# govulncheck covers every GOOS in one pass: an accepted advisory only has to
+# be reachable on one of them, so the acceptance list is checked across all.
+# goos_list is a word list: splitting it into arguments is intended.
+# shellcheck disable=SC2086
+"$(dirname "$0")/govulncheck.sh" $goos_list || status=$?
 exit "$status"

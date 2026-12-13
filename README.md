@@ -164,10 +164,11 @@ precedes `lint` inside `pr`.
 - **go** — `go` and `govulncheck` are pinned by the repo (govulncheck must be `go install`ed by the same Go that builds
   the module). Structural knobs `app`, `app_pkg`, `build_tags`, `version_pkg`, `goos` come from `[vars]`. `goos` is a
   space-separated GOOS list (`goos = "linux darwin windows"`; empty = the host's GOOS only): `lint` runs golangci-lint
-  and govulncheck once per entry, and `test` runs the full suite on the host's GOOS plus a compile-only `go test -c`
-  pass for every other entry, since cross-compiled test binaries cannot execute. `GOOS` in the environment overrides the
-  list per invocation (`make test GOOS=windows`). `docs` is left to the repo (a CLI reference is app-specific) with
-  common's `docs-build`/`serve` (zensical via uv) ready to wire in.
+  and govulncheck once per entry (govulncheck honouring the repo's `.govulncheck-accept`; see the go archetype docs),
+  and `test` runs the full suite on the host's GOOS plus a compile-only `go test -c` pass for every other entry, since
+  cross-compiled test binaries cannot execute. `GOOS` in the environment overrides the list per invocation
+  (`make test GOOS=windows`). `docs` is left to the repo (a CLI reference is app-specific) with common's
+  `docs-build`/`serve` (zensical via uv) ready to wire in.
 - **node** — one archetype for libraries and GitHub Actions, on the package.json-script contract `check`, `check:fix`,
   `format`, `typecheck`, `build`, `test:coverage`; `typecheck` and `build` are required, the rest optional (run only
   when defined). Works with npm, pnpm or bun (see [pnpm / bun](#pnpm--bun)). The locked install (`npm ci`,

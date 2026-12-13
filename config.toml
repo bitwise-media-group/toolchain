@@ -41,10 +41,11 @@
 # `go install`ed by the same Go the repo builds with, so every Go repo pins
 # "go:golang.org/x/vuln/cmd/govulncheck" in its own root [tools] next to `go`.
 # The go archetype's lint still runs it, so `mise run lint` and the CI gate
-# stay in parity. golangci-lint, gotestsum and goreleaser stay shared: they are
-# prebuilt release binaries, not coupled to the repo's Go version — a repo
-# whose Go outpaces the shared golangci-lint can override that one pin in its
-# root [tools].
+# stay in parity, through archetypes/go/scripts/govulncheck.sh, which reads
+# govulncheck's JSON with jq (a shared lazy pin, below). golangci-lint,
+# gotestsum and goreleaser stay shared: they are prebuilt release binaries,
+# not coupled to the repo's Go version — a repo whose Go outpaces the shared
+# golangci-lint can override that one pin in its root [tools].
 #
 # Backends are spelled out explicitly (aqua:/github:/npm:) so the trust path
 # for each tool is pinned and cannot drift with registry default changes.
@@ -158,6 +159,7 @@ minimum_release_age_excludes = [
 "aqua:hashicorp/terraform" = { version = "1.17.3", lazy = true, lazy_bins = "terraform" }
 "aqua:helm/helm" = { version = "4.3.3", lazy = true, lazy_bins = "helm" }
 "aqua:jdx/fnox" = { version = "1.52.0", lazy = true, lazy_bins = "fnox" }
+"aqua:jqlang/jq" = { version = "1.8.2", lazy = true, lazy_bins = "jq" }
 "aqua:kubernetes-sigs/kustomize" = { version = "5.8.3", lazy = true, lazy_bins = ["kustomize"] }
 "aqua:kubescape/kubescape" = { version = "4.0.21", lazy = true, lazy_bins = "kubescape" }
 "aqua:mikefarah/yq" = { version = "4.54.3", lazy = true, lazy_bins = ["yq"] }

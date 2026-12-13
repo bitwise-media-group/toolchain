@@ -79,7 +79,8 @@ goos = "linux darwin windows"
 
 - **`lint`** runs `go fix -diff`, golangci-lint and govulncheck once per entry, because all three type-check the build
   for the GOOS they run under. A platform-specific file is only analysed when its platform is in the list. Every
-  platform runs before the task exits, so one gate reports every platform's findings.
+  platform runs before the task exits, so one gate reports every platform's findings. An advisory accepted in
+  `.govulncheck-accept` only needs to be reachable on one of them.
 - **`test`** runs the full suite on the host's GOOS, plus a compile-only `go test -c` pass for every other entry, since
   cross-compiled test binaries can't execute. That still fails on a platform-specific test file that no longer builds.
 
@@ -100,6 +101,27 @@ turn one analyzer off, or run only some, set `go_fix_flags`:
 [vars]
 go_fix_flags = "-omitzero=false"
 ```
+
+### Accepting a govulncheck finding
+
+`lint` fails on any advisory whose vulnerable symbols your code actually reaches. Package- and module-level matches are
+only informational, as in a bare `govulncheck ./...`. govulncheck has no ignore mechanism of its own, so the archetype
+reads its JSON output and checks it against a `.govulncheck-accept` file in the repo root:
+
+```text
+# Reachable only through TLS verification of our own serving certificate, which
+# chains to an operator-supplied CA, not the public web PKI the advisory concerns.
+# Delete when the go pin moves to 1.27.3 or later.
+GO-2026-6809  crypto/x509 distrust; go1.27.3 is still inside the release cooldown
+```
+
+- Each line is an advisory ID followed by a reason. An entry without a reason fails the check.
+- Blank lines and lines starting with `#` are ignored, so a longer rationale and the condition for deleting the entry
+  can sit above it.
+- An accepted ID that no GOOS in `goos` reaches any more fails the check too, so an acceptance is deleted as soon as it
+  stops being needed rather than lingering after the fix lands.
+
+Accept an advisory only when there's no fix you can take yet, and say when the entry should go.
 
 ### Fuzzing
 
@@ -172,6 +194,12 @@ Per-run only: `VERSION`, `COMMIT`, `DATE`, `LDFLAGS`, `MODULE`, `FUZZ`, `FUZZTIM
 
     ```sh
     --8<-- "archetypes/go/scripts/lint.sh"
+    ```
+
+??? abstract "archetypes/go/scripts/govulncheck.sh"
+
+    ```sh
+    --8<-- "archetypes/go/scripts/govulncheck.sh"
     ```
 
 ??? abstract "archetypes/go/scripts/test.sh"
