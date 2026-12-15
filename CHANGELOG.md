@@ -1,5 +1,22 @@
 # Changelog
 
+## [4.4.0](https://github.com/bitwise-media-group/toolchain/compare/v4.3.2...v4.4.0) (2026-12-15)
+
+
+### Features
+
+* **go:** accept reviewed govulncheck advisories via .govulncheck-accept ([e7f0f09](https://github.com/bitwise-media-group/toolchain/commit/e7f0f099d4fae5c510eea4e0fba81dc892fe4228))
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#331](https://github.com/bitwise-media-group/toolchain/issues/331)) ([493f163](https://github.com/bitwise-media-group/toolchain/commit/493f163651d2707fe8bb9808d3985c823da47265))
+* **deps:** lock file maintenance ([#332](https://github.com/bitwise-media-group/toolchain/issues/332)) ([8afd59c](https://github.com/bitwise-media-group/toolchain/commit/8afd59c23d985aa0601f05a926d19f939350c011))
+* **deps:** update dependency aqua:astral-sh/uv to v0.13.14 ([#327](https://github.com/bitwise-media-group/toolchain/issues/327)) ([f88505f](https://github.com/bitwise-media-group/toolchain/commit/f88505ff9f0349b2ca0e6ddde69369ca0ad6d385))
+* **deps:** update dependency aqua:goreleaser/goreleaser to v2.20.6 ([#328](https://github.com/bitwise-media-group/toolchain/issues/328)) ([0ae3c30](https://github.com/bitwise-media-group/toolchain/commit/0ae3c30847c412b631d8de435f98efb488c56426))
+* **deps:** update dependency aqua:pnpm/pnpm to v12.29.0 ([#325](https://github.com/bitwise-media-group/toolchain/issues/325)) ([da89c4b](https://github.com/bitwise-media-group/toolchain/commit/da89c4b89bdf9f7051fd156fbd9b31c38f59464b))
+* **deps:** update dependency github:controlplaneio-fluxcd/flux-operator to v0.65.0 ([#329](https://github.com/bitwise-media-group/toolchain/issues/329)) ([eee4a2c](https://github.com/bitwise-media-group/toolchain/commit/eee4a2ccc3615c45a3aece7e842a249dc70dc1df))
+
 ## [4.3.2](https://github.com/bitwise-media-group/toolchain/compare/v4.3.1...v4.3.2) (2026-12-12)
 
 
