@@ -672,7 +672,7 @@ url = "https://dl.google.com/go/go1.27.5.darwin-arm64.tar.gz"
 
 [[tools."npm:markdownlint-cli2"]]
 version = "0.24.2"
-aube = { path = "locks/npm-markdownlint-cli2/0.24.2", digest = "sha256:811e6474b6f9928aeaedbd6defddeb899e490008d0711d88368cdf310ec51192" }
+aube = { path = "locks/npm-markdownlint-cli2/0.24.2", digest = "sha256:ded1c9e747714b68e8dcccac41c86eb0de5f896d5ac17114acd5e9328364fe8d" }
 backend = "npm:markdownlint-cli2"
 specifiers = ["0.24.2"]
 
