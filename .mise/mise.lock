@@ -3,27 +3,18 @@
 lockfile_version = 4
 
 [[tools."aqua:anchore/grype"]]
-version = "0.122.1"
+version = "0.123.0"
 backend = "aqua:anchore/grype"
-specifiers = ["0.122.1"]
+specifiers = ["0.123.0"]
 
 [tools."aqua:anchore/grype"."platforms.linux-arm64"]
-checksum = "sha256:819e5be3d9516432fedb7b6b56df7306c3a16607606dfc05826eefbb00e471da"
-checksum_source = "mise-versions"
-url = "https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/anchore/grype/releases/assets/763662048"
+provenance = "cosign"
 
 [tools."aqua:anchore/grype"."platforms.linux-x64"]
-checksum = "sha256:f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538"
-checksum_source = "mise-versions"
-url = "https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/anchore/grype/releases/assets/763662038"
+provenance = "cosign"
 
 [tools."aqua:anchore/grype"."platforms.macos-arm64"]
-checksum = "sha256:8bbb3c01695d1e954875cf9f7403c5d3cdb652caf763867955fad520e3cd6c00"
-checksum_source = "mise-versions"
-url = "https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/anchore/grype/releases/assets/763662203"
+provenance = "cosign"
 
 [[tools."aqua:anchore/syft"]]
 version = "1.58.0"
