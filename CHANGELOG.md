@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.4.1](https://github.com/bitwise-media-group/toolchain/compare/v4.4.0...v4.4.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#336](https://github.com/bitwise-media-group/toolchain/issues/336)) ([5872e60](https://github.com/bitwise-media-group/toolchain/commit/5872e60c64792d4fd73ee3f29c87fa439b4d9b98))
+* **deps:** update dependency aqua:astral-sh/uv to v0.13.15 ([#333](https://github.com/bitwise-media-group/toolchain/issues/333)) ([b7fb96e](https://github.com/bitwise-media-group/toolchain/commit/b7fb96e371bff2fc70ba09aef3960037c11dee5f))
+* **deps:** update dependency aqua:astral-sh/uv to v0.13.16 ([#339](https://github.com/bitwise-media-group/toolchain/issues/339)) ([510e489](https://github.com/bitwise-media-group/toolchain/commit/510e489d95541994ec22f19675293961719f22bc))
+* **deps:** update dependency aqua:jdx/fnox to v1.53.0 ([#338](https://github.com/bitwise-media-group/toolchain/issues/338)) ([e303073](https://github.com/bitwise-media-group/toolchain/commit/e303073dee0bc808531afba43cd9544bc3fad118))
+* **deps:** update dependency aqua:mikefarah/yq to v4.55.1 ([#335](https://github.com/bitwise-media-group/toolchain/issues/335)) ([e6303d1](https://github.com/bitwise-media-group/toolchain/commit/e6303d1d78e5f0daa54267c6fc2ba77e2c6cabfb))
+
 ## [4.4.0](https://github.com/bitwise-media-group/toolchain/compare/v4.3.2...v4.4.0) (2026-12-15)
 
 
