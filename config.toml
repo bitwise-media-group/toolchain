@@ -161,7 +161,7 @@ minimum_release_age_excludes = [
 "aqua:jdx/fnox" = { version = "1.53.0", lazy = true, lazy_bins = "fnox" }
 "aqua:jqlang/jq" = { version = "1.8.2", lazy = true, lazy_bins = "jq" }
 "aqua:kubernetes-sigs/kustomize" = { version = "5.8.3", lazy = true, lazy_bins = ["kustomize"] }
-"aqua:kubescape/kubescape" = { version = "4.0.21", lazy = true, lazy_bins = "kubescape" }
+"aqua:kubescape/kubescape" = { version = "4.0.23", lazy = true, lazy_bins = "kubescape" }
 "aqua:mikefarah/yq" = { version = "4.55.1", lazy = true, lazy_bins = ["yq"] }
 "aqua:pnpm/pnpm" = { version = "12.30.1", lazy = true, lazy_bins = "pnpm" }
 "aqua:sigstore/cosign" = { version = "3.1.6", lazy = true, lazy_bins = "cosign" }
