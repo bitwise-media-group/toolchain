@@ -355,26 +355,26 @@ url = "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize/
 url_api = "https://api.github.com/repos/kubernetes-sigs/kustomize/releases/assets/621661327"
 
 [[tools."aqua:kubescape/kubescape"]]
-version = "4.0.21"
+version = "4.0.23"
 backend = "aqua:kubescape/kubescape"
-specifiers = ["4.0.21"]
+specifiers = ["4.0.23"]
 
 [tools."aqua:kubescape/kubescape"."platforms.linux-arm64"]
-checksum = "sha256:ebb3e2793c7e5a42c3fceff17b9541e4046fa5cd914c4a5fc6c15f42034de039"
-url = "https://github.com/kubescape/kubescape/releases/download/v4.0.21/kubescape_4.0.21_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/kubescape/kubescape/releases/assets/743900171"
+checksum = "sha256:cbce4069c52d9ad8b82354525e52d315341cb0f2f8e1984723e4c36b2d8dda7e"
+url = "https://github.com/kubescape/kubescape/releases/download/v4.0.23/kubescape_4.0.23_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/kubescape/kubescape/releases/assets/896295250"
 provenance = "github-attestations"
 
 [tools."aqua:kubescape/kubescape"."platforms.linux-x64"]
-checksum = "sha256:f901b27b3143441eff8a1c57216794b0765df6e322fd62fb82f81c1c314086ae"
-url = "https://github.com/kubescape/kubescape/releases/download/v4.0.21/kubescape_4.0.21_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/kubescape/kubescape/releases/assets/743900175"
+checksum = "sha256:4b390827894f0543d83dc9bd1744907074eb034c7c40d4b803784a44b1c03563"
+url = "https://github.com/kubescape/kubescape/releases/download/v4.0.23/kubescape_4.0.23_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/kubescape/kubescape/releases/assets/896295252"
 provenance = "github-attestations"
 
 [tools."aqua:kubescape/kubescape"."platforms.macos-arm64"]
-checksum = "sha256:cf9ff1364050923a98377a750436abff5bea41f3d6293593bbbddb1e0f4fa011"
-url = "https://github.com/kubescape/kubescape/releases/download/v4.0.21/kubescape_4.0.21_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/kubescape/kubescape/releases/assets/743900166"
+checksum = "sha256:97100c5bbf113186df4bbfe4072c78beaaafe2ac9f7d0b6c25fc0e2697e3bea7"
+url = "https://github.com/kubescape/kubescape/releases/download/v4.0.23/kubescape_4.0.23_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/kubescape/kubescape/releases/assets/896295255"
 provenance = "github-attestations"
 
 [[tools."aqua:mikefarah/yq"]]
