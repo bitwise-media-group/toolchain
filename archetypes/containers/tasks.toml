@@ -13,11 +13,14 @@
 #   includes = [".mise/common/tasks.toml", ".mise/archetypes/containers/tasks.toml"]
 #
 # No root [tools] pins are needed: patchy, cosign, osv-scanner, grype,
-# kubescape, crane, buildx and the Flux validation set (kustomize,
-# kubeconform, yq, flux-operator) are all shared pins in the library config,
-# lazy so only the repos that call them install them. patchy itself reads the
-# repo's patchy config (patchy.yaml at the root, typically): registries,
-# signing, the scan defaults, and the mirror: and build: blocks.
+# kubescape, crane, docker, buildx, compose and the Flux validation set
+# (kustomize, kubeconform, yq, flux-operator) are all shared pins in the
+# library config, lazy so only the repos that call them install them
+# (buildx, which docker finds as a plugin rather than through mise, is
+# installed explicitly by scripts/patchy.sh before every build). patchy
+# itself reads the repo's patchy config (patchy.yaml at the root,
+# typically): registries, signing, the scan defaults, and the mirror: and
+# build: blocks.
 #
 # Every task runs from the repo root ({{config_root}}): patchy finds its config
 # from the working directory and resolves build paths against it. Selection

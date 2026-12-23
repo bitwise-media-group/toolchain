@@ -29,7 +29,7 @@ repo on this archetype pins nothing itself and only downloads what its tasks cal
 | cosign                                    | signing (`publish`, `mirror-publish`), provenance       |
 | osv-scanner, grype                        | image scans, whichever the patchy config enables        |
 | kubescape                                 | configuration scans, and common's container lint        |
-| buildx                                    | image builds                                            |
+| docker, buildx                            | image builds                                            |
 | crane                                     | registry logins (`crane auth login`) and inspection     |
 | kustomize, kubeconform, yq, flux-operator | the [Flux validation helpers](#flux-validation-helpers) |
 
@@ -183,7 +183,15 @@ run = ["uv sync", "uv run --no-sync python scripts/chart_docs.py", "uv run --no-
 
 ## Image builds
 
-Image entries build with `docker buildx`. The shared buildx pin links itself into `~/.docker/cli-plugins`. A
+Image entries build with `docker buildx`. The docker CLI, buildx and compose are all shared lazy pins. The CLI installs
+through its `docker` shim the first time anything calls `docker`, and its postinstall keeps only the client: the Linux
+tarball also ships `dockerd`, `containerd` and `runc`, which would otherwise shadow the host's. buildx is different:
+docker finds plugins in `~/.docker/cli-plugins` rather than through mise, so nothing would trigger its install. Every
+task that runs `patchy build` (`build`, `publish`, `update-allowlists`) therefore runs
+`mise install --locked aqua:docker/buildx` first, and the pin's postinstall links the plugin into
+`~/.docker/cli-plugins` (or `$DOCKER_CONFIG/cli-plugins`). Running `patchy build` by hand skips that step: run
+`mise install --locked aqua:docker/buildx` once first, or docker uses whatever buildx it bundles. compose installs the
+first time something runs `docker-compose`, and then links itself in as the `docker compose` plugin too. A
 multi-platform OCI export needs a `docker-container` builder (`docker buildx create --use --driver docker-container`, or
 `docker/setup-buildx-action` in GitHub Actions) or the containerd image store. A foreign architecture also needs QEMU
 (`docker/setup-qemu-action`). Repos that only publish Flux manifests need no docker at all.

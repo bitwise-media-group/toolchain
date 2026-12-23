@@ -193,10 +193,10 @@ precedes `lint` inside `pr`.
 
 - **containers** — repos whose products are OCI artifacts published with patchy: a mirror store (`patchy mirror`), or
   first-party images and Flux manifest artifacts (`patchy build`). Every pipeline tool is a shared lazy pin (patchy,
-  cosign, osv-scanner, crane, kustomize, kubeconform, yq, flux-operator, plus grype, kubescape and buildx), so the repo
-  pins nothing. `build` is `patchy build --all --dry-run`; `publish`, `update-allowlists` and the `mirror-*` tasks wrap
-  the rest, selected per run by `ENTRY` / `REGISTRY`. No `test`: a repo's Flux render harness is its own, and
-  `scripts/flux-substitute.sh` / `scripts/kubeconform.sh` are the shared halves it calls.
+  cosign, osv-scanner, crane, kustomize, kubeconform, yq, flux-operator, plus grype, kubescape, the docker CLI, buildx
+  and compose), so the repo pins nothing. `build` is `patchy build --all --dry-run`; `publish`, `update-allowlists` and
+  the `mirror-*` tasks wrap the rest, selected per run by `ENTRY` / `REGISTRY`. No `test`: a repo's Flux render harness
+  is its own, and `scripts/flux-substitute.sh` / `scripts/kubeconform.sh` are the shared halves it calls.
 
 ### pnpm / bun
 

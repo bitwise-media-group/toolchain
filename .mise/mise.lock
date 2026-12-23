@@ -94,6 +94,46 @@ checksum_source = "mise-versions"
 url = "https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.darwin-arm64"
 url_api = "https://api.github.com/repos/docker/buildx/releases/assets/769871902"
 
+[[tools."aqua:docker/cli"]]
+version = "29.10.2"
+backend = "aqua:docker/cli"
+specifiers = ["29.10.2"]
+
+[tools."aqua:docker/cli"."platforms.linux-arm64"]
+checksum = "sha256:99b00c61e432feedd1c723fb95c9d8b639e7d46948d527346764f467611d205f"
+url = "https://download.docker.com/linux/static/stable/aarch64/docker-29.10.2.tgz"
+
+[tools."aqua:docker/cli"."platforms.linux-x64"]
+checksum = "sha256:6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9"
+url = "https://download.docker.com/linux/static/stable/x86_64/docker-29.10.2.tgz"
+
+[tools."aqua:docker/cli"."platforms.macos-arm64"]
+checksum = "sha256:d014808f55a299eb8f61c8c13c47fc673bf8092a92ff87c48b33dc975fe895f6"
+url = "https://download.docker.com/mac/static/stable/aarch64/docker-29.10.2.tgz"
+
+[[tools."aqua:docker/compose"]]
+version = "5.8.1"
+backend = "aqua:docker/compose"
+specifiers = ["5.8.1"]
+
+[tools."aqua:docker/compose"."platforms.linux-arm64"]
+checksum = "sha256:e169103deb35aa6633a78eca0a2a0658275d573dd689a33c839c71badfa00cce"
+url = "https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-aarch64"
+url_api = "https://api.github.com/repos/docker/compose/releases/assets/800558438"
+provenance = "cosign"
+
+[tools."aqua:docker/compose"."platforms.linux-x64"]
+checksum = "sha256:cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359"
+url = "https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64"
+url_api = "https://api.github.com/repos/docker/compose/releases/assets/800558424"
+provenance = "cosign"
+
+[tools."aqua:docker/compose"."platforms.macos-arm64"]
+checksum = "sha256:775ddf9cfad37b21a29dd83707481d3806c2a83ed2139bc5f19543857d341d81"
+url = "https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-darwin-aarch64"
+url_api = "https://api.github.com/repos/docker/compose/releases/assets/800558432"
+provenance = "cosign"
+
 [[tools."aqua:golangci/golangci-lint"]]
 version = "2.16.0"
 backend = "aqua:golangci/golangci-lint"

@@ -28,7 +28,9 @@ built from.
 | jq             | `aqua:jqlang/jq`                             | `go-lint` (reads govulncheck's JSON)                            | yes  |
 | kubescape      | `aqua:kubescape/kubescape`                   | `lint-helm`, `lint-kustomize`; patchy config scans (containers) | yes  |
 | cosign         | `aqua:sigstore/cosign`                       | GoReleaser signing; patchy signing and provenance (containers)  | yes  |
-| buildx         | `aqua:docker/buildx`                         | patchy image builds (containers); linked into docker's plugins  |      |
+| buildx         | `aqua:docker/buildx`                         | patchy image builds (containers); linked into docker's plugins  | yes  |
+| docker         | `aqua:docker/cli`                            | the docker client (no daemon); patchy image builds (containers) | yes  |
+| docker compose | `aqua:docker/compose`                        | `docker-compose`; linked into docker's plugins                  | yes  |
 | patchy         | `github:bitwise-media-group/patchy`          | containers archetype (`patchy mirror`, `patchy build`)          | yes  |
 | osv-scanner    | `aqua:google/osv-scanner`                    | patchy image scans (containers)                                 | yes  |
 | crane          | `aqua:google/go-containerregistry`           | registry logins and inspection (containers)                     | yes  |

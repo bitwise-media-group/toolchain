@@ -65,6 +65,15 @@ case "$1" in
     [ -z "$GIT_COMMIT" ] || export GIT_COMMIT
     [ -z "$SOURCE_DATE_EPOCH" ] || export SOURCE_DATE_EPOCH
     export VERSION
+    # Image entries build with `docker buildx`, which docker finds through the
+    # ~/.docker/cli-plugins link the buildx pin's postinstall makes. The pin is
+    # lazy, but nothing calls a buildx binary through mise (docker resolves the
+    # plugin itself), so lazy install would never fire and docker would fall
+    # back to whatever buildx it bundles. Install the pinned one explicitly:
+    # from the lockfile only (--locked), checksum-verified, and a no-op once
+    # present. (docker itself is a lazy pin too, installed by its shim on
+    # first call.)
+    mise install --quiet --locked aqua:docker/buildx
     ;;
   mirror)
     [ "${2:-}" != sync ] || publishes=1
