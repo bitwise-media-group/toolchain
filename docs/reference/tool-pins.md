@@ -32,6 +32,7 @@ built from.
 | docker         | `aqua:docker/cli`                            | the docker client (no daemon); patchy image builds (containers) | yes  |
 | docker compose | `aqua:docker/compose`                        | `docker-compose`; linked into docker's plugins                  | yes  |
 | patchy         | `github:bitwise-media-group/patchy`          | containers archetype (`patchy mirror`, `patchy build`)          | yes  |
+| tldr           | `github:bitwise-media-group/tldr`            | publishing and serving docs from an object storage bucket       | yes  |
 | osv-scanner    | `aqua:google/osv-scanner`                    | patchy image scans (containers)                                 | yes  |
 | crane          | `aqua:google/go-containerregistry`           | registry logins and inspection (containers)                     | yes  |
 | kustomize      | `aqua:kubernetes-sigs/kustomize`             | Flux validation harnesses (containers)                          | yes  |

@@ -93,6 +93,10 @@
 # `docker-compose` link (the lazy bin that triggers the install) and links
 # the plugin into docker's plugin directory, like buildx.
 #
+# tldr, our own CLI for publishing and serving technical documentation from
+# an object storage bucket, is a shared lazy pin like patchy (and exempt from
+# the cooldown below), so any repo can call it without pinning it.
+#
 # Updates: every [tools] entry is an exact pin, bumped by the org Renovate bot
 # (bitwise-media-group/renovate-config) — one PR per tool that updates the pin
 # here AND regenerates mise.lock (`mise lock`, the manager's artifact step) in
@@ -129,6 +133,7 @@ minimum_release_age_excludes = [
   "github:bitwise-media-group/dotty",
   "github:bitwise-media-group/evolve",
   "github:bitwise-media-group/patchy",
+  "github:bitwise-media-group/tldr",
 ]
 
 # The `--8<--` start/end markers around [tools] and [vars] delimit the
@@ -168,6 +173,7 @@ minimum_release_age_excludes = [
 
 "github:google/addlicense" = "1.2.0"
 "github:bitwise-media-group/patchy" = { version = "v0.16.3", matching = "patchy-cli", lazy = true, lazy_bins = ["patchy"] }
+"github:bitwise-media-group/tldr" = { version = "v0.1.0", lazy = true, lazy_bins = ["tldr"] }
 "github:controlplaneio-fluxcd/flux-operator" = { version = "v0.65.0", lazy = true, lazy_bins = "flux-operator" }
 
 # Structural per-repo knobs, referenced as {{vars.name}} in the task files.
