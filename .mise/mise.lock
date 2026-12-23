@@ -628,26 +628,26 @@ url_api = "https://api.github.com/repos/bitwise-media-group/patchy/releases/asse
 provenance = "github-attestations"
 
 [[tools."github:bitwise-media-group/tldr"]]
-version = "0.1.0"
+version = "0.1.1"
 backend = "github:bitwise-media-group/tldr"
-specifiers = ["v0.1.0"]
+specifiers = ["v0.1.1"]
 
 [tools."github:bitwise-media-group/tldr"."platforms.linux-arm64"]
-checksum = "sha256:9c9d6e86df6dba4619b3acba727a75e7411eddfd16339b0b3e8b49e5b55372af"
-url = "https://github.com/bitwise-media-group/tldr/releases/download/v0.1.0/tldr_0.1.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/bitwise-media-group/tldr/releases/assets/922332577"
+checksum = "sha256:1efb266ee56d778d9f8f883b477b45a7693a6c13013fa9d6a2f45214ae5de631"
+url = "https://github.com/bitwise-media-group/tldr/releases/download/v0.1.1/tldr_0.1.1_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/bitwise-media-group/tldr/releases/assets/926809529"
 provenance = "github-attestations"
 
 [tools."github:bitwise-media-group/tldr"."platforms.linux-x64"]
-checksum = "sha256:79da05eac9db3d143f8f29ee4bde8aa16d9390a07639d0a7ddf91dfb47b1a8df"
-url = "https://github.com/bitwise-media-group/tldr/releases/download/v0.1.0/tldr_0.1.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/bitwise-media-group/tldr/releases/assets/922332582"
+checksum = "sha256:d6f63b5637a639ddd6406c4526b1813972c0020d7984be81d6920a47561705d1"
+url = "https://github.com/bitwise-media-group/tldr/releases/download/v0.1.1/tldr_0.1.1_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/bitwise-media-group/tldr/releases/assets/926809580"
 provenance = "github-attestations"
 
 [tools."github:bitwise-media-group/tldr"."platforms.macos-arm64"]
-checksum = "sha256:9c95bd4e7d301c89cb1d9e1a912c29f2d1f3c6c87a2bab166c3ac46f6cf5f12c"
-url = "https://github.com/bitwise-media-group/tldr/releases/download/v0.1.0/tldr_0.1.0_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/bitwise-media-group/tldr/releases/assets/922332575"
+checksum = "sha256:2832b3fd3b5615be7dcc10d45b6ba01d5f8ee0706b6952c464eecafd079dee7e"
+url = "https://github.com/bitwise-media-group/tldr/releases/download/v0.1.1/tldr_0.1.1_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/bitwise-media-group/tldr/releases/assets/926809375"
 provenance = "github-attestations"
 
 [[tools."github:controlplaneio-fluxcd/flux-operator"]]

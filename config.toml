@@ -173,7 +173,7 @@ minimum_release_age_excludes = [
 
 "github:google/addlicense" = "1.2.0"
 "github:bitwise-media-group/patchy" = { version = "v0.16.4", matching = "patchy-cli", lazy = true, lazy_bins = ["patchy"] }
-"github:bitwise-media-group/tldr" = { version = "v0.1.0", lazy = true, lazy_bins = ["tldr"] }
+"github:bitwise-media-group/tldr" = { version = "v0.1.1", lazy = true, lazy_bins = ["tldr"] }
 "github:controlplaneio-fluxcd/flux-operator" = { version = "v0.65.0", lazy = true, lazy_bins = "flux-operator" }
 
 # Structural per-repo knobs, referenced as {{vars.name}} in the task files.
