@@ -120,7 +120,6 @@ the header and the page body via the `tabs` block; the article `content` block i
                         <div class="tc-run"><span class="t"></span><span class="d">actionlint · zizmor · prose · license</span><span class="ok">✓</span></div>
                         <div class="tc-run"><span class="t">test</span><span class="d">gotestsum -race → coverage/</span><span class="ok">✓</span></div>
                         <div class="tc-run"><span class="t">build</span><span class="d">go build -trimpath → ./dotty</span><span class="ok">✓</span></div>
-                        <div class="tc-run"><span class="t">commit</span><span class="d">./commit.sh (if present)</span><span class="ok">✓</span></div>
                         <div class="tc-pane__sep tc-ok">→ every tool pinned · sha256-verified · on PATH</div>
                     </div>
                 </div>
@@ -329,7 +328,7 @@ the header and the page body via the `tabs` block; the article `content` block i
                     <code><span class="p">$</span> make ci</code><span class="cmt"># exactly what the reusable CI workflow runs</span>
                 </div>
                 <div class="tc-cmdrow">
-                    <code><span class="p">$</span> make pr</code><span class="cmt"># full local gate, then ./commit.sh if present</span>
+                    <code><span class="p">$</span> make pr</code><span class="cmt"># full local gate before a pull request</span>
                 </div>
             </div>
         </div>

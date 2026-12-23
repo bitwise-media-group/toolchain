@@ -7,7 +7,7 @@
 #   include .mise/common/include.mk            # common-only (markdown/yaml) repo
 #   include .mise/archetypes/<lang>/include.mk # a language archetype (includes this file)
 # The canonical lint/build/test/e2e contract the reusable CI runs, plus
-# fmt/ci/pr/help/commit and every archetype extra, are mise tasks defined by
+# fmt/ci/pr/help and every archetype extra, are mise tasks defined by
 # this library (common/tasks.toml + archetypes/<lang>/tasks.toml, included
 # from the consumer's root mise.toml) with the pinned tools from
 # config.toml/mise.lock on PATH inside each task — no .bin/, no tool-path
@@ -43,7 +43,7 @@ endef
 # `+=` so an archetype include.mk can add its own names before including this
 # file; the rule below is expanded at this point, so names appended AFTER the
 # include still forward, but only via the .DEFAULT catch-all.
-MISE_TASKS += lint build test e2e fmt ci pr commit license docs docs-build serve \
+MISE_TASKS += lint build test e2e fmt ci pr license docs docs-build serve \
 	actionlint zizmor
 
 .PHONY: $(MISE_TASKS) help

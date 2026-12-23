@@ -42,7 +42,6 @@ remote state.
 !!! note "No license tasks"
 
     terraform is the one archetype without the license passes, because addlicense would stamp headers into `.tf` files.
-    Its `pr` ends with `docs` rather than `commit`.
 
 ## OpenTofu
 

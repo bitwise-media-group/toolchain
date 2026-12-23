@@ -125,4 +125,4 @@ run = [{ task = "lint" }, { task = "build" }, { task = "docs-build" }]
 
 [pr]
 description = "full local gate before a pull request"
-run = [{ task = "fmt" }, { task = "lint" }, { task = "build" }, { task = "docs-build" }, { task = "commit" }]
+run = [{ task = "fmt" }, { task = "lint" }, { task = "build" }, { task = "docs-build" }]

@@ -80,7 +80,7 @@ overrides:
 | `build` | The `build` script.                                                                               |
 | `test`  | The `test:coverage` script, if defined.                                                           |
 | `ci`    | `lint`, `build`, `test`, `docs-build`.                                                            |
-| `pr`    | `fmt`, `lint`, `build`, `test`, `docs-build`, `commit`.                                           |
+| `pr`    | `fmt`, `lint`, `build`, `test`, `docs-build`.                                                     |
 
 Every node task depends on a hidden `node-install` task, which installs exactly as locked and runs everything straight
 from `node_modules`, never through `npx` or a global install.

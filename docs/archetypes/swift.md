@@ -41,7 +41,7 @@ must be installed. Swift Testing ships with the toolchain itself.
 | `test`     | `swift test --enable-code-coverage`, writing JUnit reports and `coverage/lcov.info`.                  |
 | `build`    | `swift build -c release`, for every product or the one `swift_product` names.                         |
 | `ci`       | `lint`, `test`, `build`, `docs-build`.                                                                |
-| `pr`       | `fmt`, `lint`, `test`, `build`, `docs-build`, `commit`.                                               |
+| `pr`       | `fmt`, `lint`, `test`, `build`, `docs-build`.                                                         |
 | `update`   | `swift package update`, which rewrites `Package.resolved`.                                            |
 | `snapshot` | `goreleaser release --snapshot --clean --skip=sign,notarize`.                                         |
 | `release`  | `goreleaser release --clean`. Needs a `vX.Y.Z` tag and credentials.                                   |

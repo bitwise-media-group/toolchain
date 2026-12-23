@@ -43,7 +43,7 @@ golangci-lint, override `"aqua:golangci/golangci-lint"` in the root `[tools]`.
 | `test`     | gotestsum with `-race -covermode=atomic`, writing `coverage/coverage.out` and `coverage/junit.xml`.        |
 | `build`    | `CGO_ENABLED=0 go build -trimpath` with version metadata stamped in via `-ldflags`.                        |
 | `ci`       | `lint`, `test`, `build`, `docs-build`.                                                                     |
-| `pr`       | `tidy`, `fmt`, `lint`, `test`, `build`, `docs-build`, `commit`.                                            |
+| `pr`       | `tidy`, `fmt`, `lint`, `test`, `build`, `docs-build`.                                                      |
 | `tidy`     | Delete `go.sum`, then `go mod tidy`.                                                                       |
 | `fuzz`     | Fuzz one target (`FUZZ`, `FUZZTIME`, `FUZZ_PKG`).                                                          |
 | `snapshot` | `goreleaser release --snapshot --clean --skip=sign,notarize`.                                              |

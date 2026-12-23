@@ -52,11 +52,11 @@ skips those passes with a message rather than failing.
 
 Every archetype also provides three tasks for local use:
 
-| Task  | Purpose                                                                                      |
-| ----- | -------------------------------------------------------------------------------------------- |
-| `fmt` | Every auto-fix: the language formatter, prose formatting, license headers.                   |
-| `ci`  | Exactly the gates CI runs, in sequence, so you can reproduce a CI failure locally.           |
-| `pr`  | The full local gate: `fmt`, then everything `ci` runs, then `commit` (`./commit.sh` if any). |
+| Task  | Purpose                                                                            |
+| ----- | ---------------------------------------------------------------------------------- |
+| `fmt` | Every auto-fix: the language formatter, prose formatting, license headers.         |
+| `ci`  | Exactly the gates CI runs, in sequence, so you can reproduce a CI failure locally. |
+| `pr`  | The full local gate: `fmt`, then everything `ci` runs.                             |
 
 `ci` and `pr` differ per archetype. `pr` for the go archetype also runs `tidy` first. See the
 [task reference](../reference/tasks.md) for each archetype's exact sequence.

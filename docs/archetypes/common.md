@@ -22,7 +22,6 @@ include .mise/common/include.mk
 | `lint`       | `license-check`, `lint-containers`, `lint-shell`, `lint-workflows`, `lint-prose`. |
 | `ci`         | `lint`, then `docs-build`.                                                        |
 | `pr`         | `fmt`, `lint`, then `docs-build`.                                                 |
-| `commit`     | `./commit.sh` if present and executable.                                          |
 | `license`    | addlicense: inject SPDX headers.                                                  |
 | `actionlint` | actionlint over `.github/workflows`, on its own.                                  |
 | `zizmor`     | zizmor over `.github/workflows`, on its own.                                      |
@@ -40,7 +39,6 @@ Even when an archetype is included, common still supplies the shared passes the 
 - **`lint-workflows`**: actionlint, then zizmor, over `.github/workflows`.
 - **`lint-containers`**: the composite of `lint-docker`, `lint-helm` and `lint-kustomize`.
 - **`lint-shell`**: shellcheck over `scripts/` and `hack/`.
-- **`commit`**: the agent-prepared commit handoff.
 - **`docs-build` / `serve`**: the Zensical docs site, built or previewed via the shared `uv` pin. They run in the
   invoking directory and skip with a message when it has no `zensical.toml`. Every archetype's `ci` and `pr` end with
   `docs-build` (python's `build` builds the site itself); it stays out of `build` because the reusable CI runs `build`

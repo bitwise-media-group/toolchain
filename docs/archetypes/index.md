@@ -23,10 +23,10 @@ language: it decides what `fmt`, `lint`, `build` and `test` mean.
 | swift      | `swift format`, prose, license                            | `swift format lint --strict`, license, containers, shell, workflows, prose               | `swift build -c release`                  | `swift test`, coverage (LCOV) | `resolve`, `update`, `snapshot`, `release` |
 | terraform  | `terraform fmt -recursive`, prose                         | validate, tflint, containers, shell, workflows, prose                                    | —                                         | —                             | `init`, `plan`, `apply`, `docs`            |
 | containers | prose, license                                            | license, containers, shell, workflows, prose                                             | `patchy build --all --dry-run`, docs site | — (repo-local harness)        | `publish`, `update-allowlists`, `mirror-*` |
-| _common_   | prose, license                                            | license, containers, shell, workflows, prose                                             | —                                         | —                             | `commit`, `actionlint`, `zizmor`           |
+| _common_   | prose, license                                            | license, containers, shell, workflows, prose                                             | —                                         | —                             | `actionlint`, `zizmor`                     |
 
 Every archetype's `lint` includes everything common's does: license (except terraform), containers, shell, workflows and
-prose. The common tasks (`commit`, `license`, `actionlint`, `zizmor`) are available in every repo.
+prose. The common tasks (`license`, `actionlint`, `zizmor`) are available in every repo.
 
 ## Root `mise.toml` per archetype
 
@@ -63,5 +63,5 @@ All of them share some structure:
 
 - **Leaf passes** are hidden tasks named for the language (`go-lint`, `node-build`, `py-test`, `swift-build`, `tf-fmt`).
 - **Rollups** are sequential composites, so mutating passes never race and `fmt` precedes `lint` inside `pr`.
-- **`pr`** ends with `commit` everywhere except terraform, where it ends with `docs`.
+- **`pr`** runs `fmt`, then the same gates as `ci`.
 - **Knobs** come from `[vars]` (structural) or the environment (per run). See [Knobs](../reference/knobs.md).

@@ -22,7 +22,7 @@ toolchain/                    # this repo == the consumer's .mise/ directory
 ├── .prettierignore           #   consumer that does not commit its own copy
 ├── .eslint-prose.config.mjs  #   (see "Other conventions")
 ├── common/                   # what every repo gets, whatever its language
-│   ├── tasks.toml            #   commit, license, prose fmt/lint, actionlint + zizmor,
+│   ├── tasks.toml            #   license, prose fmt/lint, actionlint + zizmor,
 │   │                         #   container/helm/kustomize/shell lint, zensical
 │   │                         #   docs-build/serve, and the fmt/lint/ci/pr rollups
 │   │                         #   for a common-only repo
@@ -151,15 +151,15 @@ precedes `lint` inside `pr`.
 
 ### Archetypes
 
-| archetype  | `fmt`                                             | `lint`                                                                            | `build`                                   | `test`                        | extras                                                  |
-| ---------- | ------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------- | ----------------------------- | ------------------------------------------------------- |
-| go         | `go fmt`, `golangci-lint --fix`, prose, license   | golangci-lint, govulncheck, license, containers, shell, workflows, prose          | `go build` with version ldflags           | gotestsum, `-race`, coverage  | `tidy`, `fuzz`, `snapshot`, `release`                   |
-| node       | `check:fix` / `format` scripts, prose, license    | `check` / `typecheck` scripts, license, containers, shell, workflows, prose       | `build` script                            | `test:coverage` script        | —                                                       |
-| python     | license, `ruff format`, `ruff check --fix`, prose | `ruff check`, `ruff format --check`, license, containers, shell, workflows, prose | `uv build` and/or `zensical build`        | pytest (+ pytest-cov)         | —                                                       |
-| swift      | `swift format`, prose, license                    | `swift format lint --strict`, license, containers, shell, workflows, prose        | `swift build -c release`                  | `swift test`, coverage (LCOV) | `resolve`, `update`, `snapshot`, `release`              |
-| terraform  | `terraform fmt -recursive`, prose                 | validate, tflint, containers, shell, workflows, prose                             | —                                         | —                             | `init`, `plan`, `apply`, `docs`                         |
-| containers | prose, license                                    | license, containers, shell, workflows, prose                                      | `patchy build --all --dry-run`, docs site | — (repo-local harness)        | `publish`, `update-allowlists`, `mirror-*`              |
-| _common_   | prose, license                                    | license, containers, shell, workflows, prose                                      | —                                         | —                             | `commit`, `actionlint`, `zizmor`, `docs-build`, `serve` |
+| archetype  | `fmt`                                             | `lint`                                                                            | `build`                                   | `test`                        | extras                                        |
+| ---------- | ------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------- | ----------------------------- | --------------------------------------------- |
+| go         | `go fmt`, `golangci-lint --fix`, prose, license   | golangci-lint, govulncheck, license, containers, shell, workflows, prose          | `go build` with version ldflags           | gotestsum, `-race`, coverage  | `tidy`, `fuzz`, `snapshot`, `release`         |
+| node       | `check:fix` / `format` scripts, prose, license    | `check` / `typecheck` scripts, license, containers, shell, workflows, prose       | `build` script                            | `test:coverage` script        | —                                             |
+| python     | license, `ruff format`, `ruff check --fix`, prose | `ruff check`, `ruff format --check`, license, containers, shell, workflows, prose | `uv build` and/or `zensical build`        | pytest (+ pytest-cov)         | —                                             |
+| swift      | `swift format`, prose, license                    | `swift format lint --strict`, license, containers, shell, workflows, prose        | `swift build -c release`                  | `swift test`, coverage (LCOV) | `resolve`, `update`, `snapshot`, `release`    |
+| terraform  | `terraform fmt -recursive`, prose                 | validate, tflint, containers, shell, workflows, prose                             | —                                         | —                             | `init`, `plan`, `apply`, `docs`               |
+| containers | prose, license                                    | license, containers, shell, workflows, prose                                      | `patchy build --all --dry-run`, docs site | — (repo-local harness)        | `publish`, `update-allowlists`, `mirror-*`    |
+| _common_   | prose, license                                    | license, containers, shell, workflows, prose                                      | —                                         | —                             | `actionlint`, `zizmor`, `docs-build`, `serve` |
 
 - **go** — `go` and `govulncheck` are pinned by the repo (govulncheck must be `go install`ed by the same Go that builds
   the module). Structural knobs `app`, `app_pkg`, `build_tags`, `version_pkg`, `goos` come from `[vars]`. `goos` is a

@@ -99,7 +99,6 @@ run = [
   { task = "lint" },
   { task = "test" },
   { task = "build" },
-  { task = "commit" },
 ]
 ```
 

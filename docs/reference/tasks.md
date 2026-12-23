@@ -16,7 +16,7 @@ failure.
 | `test`  | —                                                                      | go-test                                                                         | node-test                                                                         | py-test                                                                         | swift-test                                                                         | —                                                                | — (repo-local)                                                         |
 | `docs`  | —                                                                      | — (repo-local)                                                                  | —                                                                                 | —                                                                               | —                                                                                  | tf-docs                                                          | —                                                                      |
 | `ci`    | lint, docs-build                                                       | lint, test, build, docs-build                                                   | lint, build, test, docs-build                                                     | lint, test, build                                                               | lint, test, build, docs-build                                                      | lint, docs, docs-build                                           | lint, build, docs-build                                                |
-| `pr`    | fmt, lint, docs-build                                                  | tidy, fmt, lint, test, build, docs-build, commit                                | fmt, lint, build, test, docs-build, commit                                        | fmt, lint, test, build, commit                                                  | fmt, lint, test, build, docs-build, commit                                         | fmt, lint, docs, docs-build                                      | fmt, lint, build, docs-build, commit                                   |
+| `pr`    | fmt, lint, docs-build                                                  | tidy, fmt, lint, test, build, docs-build                                        | fmt, lint, build, test, docs-build                                                | fmt, lint, test, build                                                          | fmt, lint, test, build, docs-build                                                 | fmt, lint, docs, docs-build                                      | fmt, lint, build, docs-build                                           |
 
 ## common
 
@@ -24,7 +24,6 @@ Defined in `common/tasks.toml` and available in every repo.
 
 | Task              | Hidden | Dir       | Runs                                                                                             |
 | ----------------- | ------ | --------- | ------------------------------------------------------------------------------------------------ |
-| `commit`          |        | cwd       | `./commit.sh` if it exists and is executable.                                                    |
 | `license`         |        | cwd       | `common/scripts/license.sh`: addlicense, inject mode.                                            |
 | `license-check`   | yes    | cwd       | `common/scripts/license.sh --check`.                                                             |
 | `fmt-prose`       | yes    | repo root | `common/scripts/prose.sh fmt`: `bun fmt`, `bun lint --fix`.                                      |
@@ -140,7 +139,7 @@ them:
 
 | Shim                | Names                                                                                                              |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `common/include.mk` | `lint build test e2e fmt ci pr commit license docs docs-build serve actionlint zizmor`, and `help`                 |
+| `common/include.mk` | `lint build test e2e fmt ci pr license docs docs-build serve actionlint zizmor`, and `help`                        |
 | go                  | adds `tidy snapshot release fuzz`                                                                                  |
 | python              | adds `sync`                                                                                                        |
 | swift               | adds `resolve update snapshot release`                                                                             |

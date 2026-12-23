@@ -13,7 +13,7 @@ repo, whatever its language.
 | `make test`  | Run the unit tests with coverage into `coverage/` (archetypes that have tests).     |
 | `make build` | Build the binary, bundle, package or docs site (archetypes that build).             |
 | `make ci`    | Run exactly the gates the reusable CI workflow runs.                                |
-| `make pr`    | The full local gate before a pull request, ending with `./commit.sh` if present.    |
+| `make pr`    | The full local gate before a pull request.                                          |
 
 Because the Makefile only forwards, `make <anything>` and `mise run <anything>` are interchangeable. Use whichever you
 prefer.
@@ -24,15 +24,11 @@ prefer.
 sees the fixed tree, then lint, test and build. For a Go repo:
 
 ```text
-tidy → fmt → lint → test → build → commit
+tidy → fmt → lint → test → build → docs-build
 ```
 
 Rollups are sequential, so the mutating passes (`go fmt`, `bun fmt`, `addlicense`) never race each other, and `fmt`
 always finishes before `lint` starts. If any step fails, the gate stops there.
-
-The last step, `commit`, runs `./commit.sh` if the repo has an executable one. Coding agents that can't sign commits
-from inside their sandbox prepare one, so a green local run flows straight into a commit you sign. If there's no
-`commit.sh`, the step does nothing.
 
 ## Running one task
 

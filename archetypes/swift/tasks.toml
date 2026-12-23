@@ -135,5 +135,4 @@ run = [
   { task = "test" },
   { task = "build" },
   { task = "docs-build" },
-  { task = "commit" },
 ]

@@ -51,7 +51,7 @@ Every task runs from the repo root, because patchy finds its config there and re
 | `fmt`               | Prose format, license headers. Nothing rewrites YAML.                                                 |
 | `lint`              | License, containers, shell, workflows, prose.                                                         |
 | `ci`                | `lint`, `build`, `docs-build`.                                                                        |
-| `pr`                | `fmt`, `lint`, `build`, `docs-build`, `commit`.                                                       |
+| `pr`                | `fmt`, `lint`, `build`, `docs-build`.                                                                 |
 
 `fmt` stops at prose and license headers on purpose. Vendored charts, rendered output, lock files and Flux manifests
 must stay byte-identical to whatever generated or reviewed them.
@@ -164,7 +164,7 @@ run = [{ task = "lint" }, { task = "test" }, { task = "build" }]
 
 [pr]
 description = "full local gate before a pull request"
-run = [{ task = "fmt" }, { task = "lint" }, { task = "test" }, { task = "build" }, { task = "commit" }]
+run = [{ task = "fmt" }, { task = "lint" }, { task = "test" }, { task = "build" }]
 ```
 
 ## A docs site with generated pages

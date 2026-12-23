@@ -35,7 +35,7 @@ project without them, such as a docs-only site, skips those passes with a messag
 | `test`  | pytest with a JUnit report (and Cobertura coverage when pytest-cov is installed).           |
 | `build` | `uv build` and/or `zensical build`, depending on what the project declares.                 |
 | `ci`    | `lint`, `test`, `build`.                                                                    |
-| `pr`    | `fmt`, `lint`, `test`, `build`, `commit`.                                                   |
+| `pr`    | `fmt`, `lint`, `test`, `build`.                                                             |
 
 Every Python task depends on a hidden `sync` task (`uv sync`), so the environment is always current. `docs-build` and
 `serve` come from [common](common.md), like every other repo's.

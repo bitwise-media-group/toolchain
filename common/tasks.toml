@@ -26,13 +26,6 @@
 # canonical tasks a repo defines (mise tasks ls --name-only) and only runs
 # those.
 
-# Run an agent-prepared commit batch if one is waiting. The `pr` gate calls this
-# last so a green local run flows straight into the (user-signed) commit.
-[commit]
-description = "run ./commit.sh (agent-prepared commit batch) if present"
-dir = "{{cwd}}"
-run = "if [ -x ./commit.sh ]; then ./commit.sh; fi"
-
 # addlicense with the house default ignores (generated/vendored trees, incl.
 # the .mise/ submodule and pnpm-lock.yaml, and the agent-prepared commit.sh
 # handoff every repo may transiently carry) plus one -ignore per non-empty
