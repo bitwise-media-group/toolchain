@@ -670,12 +670,6 @@ url = "https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz"
 checksum = "sha256:fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0"
 url = "https://dl.google.com/go/go1.27.5.darwin-arm64.tar.gz"
 
-[[tools."npm:markdownlint-cli2"]]
-version = "0.25.0"
-aube = { path = "locks/npm-markdownlint-cli2/0.25.0", digest = "sha256:5361336908a187a331ce3da0d66fe3172248cc148b0f3ae9427fadecf4838f21" }
-backend = "npm:markdownlint-cli2"
-specifiers = ["0.25.0"]
-
 [[tools.python]]
 version = "3.15.3"
 backend = "core:python"

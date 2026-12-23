@@ -97,14 +97,14 @@ The repo's root `mise.toml` has higher precedence than `.mise/config.toml`, so:
 
 ## Override house prose config
 
-The `bun fmt` and markdownlint configs and their ignore files are read from `.mise/` unless the repo commits its own
-copy. bun fmt is Prettier-compatible, so its files keep Prettier's names:
+The `bun fmt` and `bun lint` configs and their ignore file are read from `.mise/` unless the repo commits its own copy.
+bun fmt is Prettier-compatible, so its files keep Prettier's names, and bun lint reads an ESLint flat config:
 
-| File                      | Effect of committing your own                                 |
-| ------------------------- | ------------------------------------------------------------- |
-| `.prettierrc.yaml`        | Replaces the house bun fmt options (120 columns, prose wrap). |
-| `.prettierignore`         | Replaces the house bun fmt ignore list.                       |
-| `.markdownlint-cli2.yaml` | Replaces the house markdownlint rules, globs and ignores.     |
+| File                       | Effect of committing your own                                 |
+| -------------------------- | ------------------------------------------------------------- |
+| `.prettierrc.yaml`         | Replaces the house bun fmt options (120 columns, prose wrap). |
+| `.prettierignore`          | Replaces the house bun fmt ignore list.                       |
+| `.eslint-prose.config.mjs` | Replaces the house bun lint markdown rules and ignores.       |
 
 A repo's copy overrides that file **wholesale**: nothing merges. Start from the library's version and change what you
 need.

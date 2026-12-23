@@ -95,8 +95,8 @@ A fresh CI runner does this automatically.
 
 ## When something fails
 
-- **Prose lint fails.** Run `make fmt`. `bun fmt` and `markdownlint-cli2 --fix` fix most findings, and what's left is
-  usually a line over 120 characters.
+- **Prose lint fails.** Run `make fmt`. `bun fmt` and `bun lint --fix` fix most findings. What's left needs a human,
+  such as a skipped heading level or a link to a missing heading.
 - **License check fails.** Run `make fmt` to inject the missing SPDX header. If the file is generated, add it to
   `.licenseignore` instead.
 - **zizmor fails.** Fix the finding, or accept it inline with `# zizmor: ignore[audit-name]` or in a repo `zizmor.yml`.

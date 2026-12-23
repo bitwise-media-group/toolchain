@@ -46,8 +46,8 @@ biome's npm bin is a `#!/usr/bin/env node` launcher, so a bun repo with no Node.
 
 Optional scripts run only when `package.json` defines them. A library with no tests still gets a `test` task that passes
 trivially. This is the one place the library tolerates a task that may do nothing, because the script set is the repo's
-declaration of what applies. The repo's linter and formatter own the code, and bun fmt plus markdownlint (from common)
-own the Markdown.
+declaration of what applies. The repo's linter and formatter own the code, and bun fmt plus bun lint (from common) own
+the Markdown.
 
 !!! warning "Always pass `--no-script`"
 

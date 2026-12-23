@@ -176,9 +176,9 @@ dist/
 generated, one pattern per line. A node action repo, for example, lists `dist/**` because its committed bundle must stay
 byte-identical to the build output.
 
-**Prose and workflow config.** You need none. bun fmt, markdownlint, actionlint and zizmor read the library's house
-defaults from `.mise/`. Commit your own `.prettierrc.yaml`, `.prettierignore` or `.markdownlint-cli2.yaml` only if you
-want to override that file wholesale.
+**Prose and workflow config.** You need none. bun fmt, bun lint, actionlint and zizmor read the library's house defaults
+from `.mise/`. Commit your own `.prettierrc.yaml`, `.prettierignore` or `.eslint-prose.config.mjs` only if you want to
+override that file wholesale.
 
 **CI.** Call the reusable workflow from `bitwise-media-group/github-workflows`. It discovers which of `lint`, `build`
 and `test` your repo defines and runs only those. See [The CI contract](../concepts/contract.md).

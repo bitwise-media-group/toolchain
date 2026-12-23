@@ -27,15 +27,13 @@
 # itself). Each repo's own Renovate bumps those pins.
 #
 # bun IS always installed here: every repo must be able to format and lint
-# prose without a package.json or a Node.js install. `bun fmt` (bun's
-# built-in, Prettier-compatible formatter) formats the markdown natively. The
-# one npm-backed prose tool left, markdownlint-cli2, is installed by aube, but
-# its shim `exec`s node: common/scripts/prose.sh puts common/bin/ first on
-# PATH, whose `node` is a wrapper that execs bun, so it runs on bun too. The
-# wrapper is scoped to prose.sh alone: it never shadows a Node repo's own
-# `node` pin anywhere else. The same pin is the runtime, package manager,
-# formatter, type checker, bundler and test runner of the node archetype's bun
-# repos, which therefore pin no runtime of their own.
+# prose without a package.json, a Node.js install or any npm package. Both
+# prose passes are bun built-ins: `bun fmt` (Prettier-compatible) formats the
+# markdown and `bun lint` checks it with its native markdown/* rules (see
+# common/scripts/prose.sh and .eslint-prose.config.mjs). The same pin is the
+# runtime, package manager, formatter, type checker, bundler and test runner
+# of the node archetype's bun repos, which therefore pin no runtime of their
+# own.
 #
 # govulncheck is deliberately absent: it publishes no binaries and must be
 # `go install`ed by the same Go the repo builds with, so every Go repo pins
@@ -47,24 +45,12 @@
 # not coupled to the repo's Go version — a repo whose Go outpaces the shared
 # golangci-lint can override that one pin in its root [tools].
 #
-# Backends are spelled out explicitly (aqua:/github:/npm:) so the trust path
+# Backends are spelled out explicitly (aqua:/github:/core:) so the trust path
 # for each tool is pinned and cannot drift with registry default changes.
 # Every tool is a prebuilt release binary: sha256 checksums are locked per
 # platform in mise.lock and verified on every install, plus cosign/SLSA/
 # GitHub-attestation verification where the publisher provides it (all on by
 # default).
-#
-# markdownlint-cli2 is an npm package with no standalone binary, so it
-# installs from the npm registry (npm: backend) via aube and runs on the bun
-# pinned below (see above). Its top-level version is pinned exactly here
-# (checksums in mise.lock); unlike a package-lock.json, its transitive npm
-# dependencies are not pinned (the tree is small). mise forwards
-# minimum_release_age into transitive resolution (npm >= 11.10
-# --min-release-age), so even transitives can't pull a release younger than
-# the cooldown. npm.package_manager is left at its "auto" default: aube is
-# embedded in mise, so "auto" resolves to it on every machine and in CI alike,
-# and a global config on "auto" agrees with the fleet instead of tripping over
-# aube-locked global tools when installing inside a repo.
 #
 # grype and kubescape pull external data at runtime rather than at install:
 # grype fetches its vulnerability database on first use (~200 MB, cached in
@@ -103,7 +89,8 @@
 # org-wide, surfaced as the renovate/stability-days check against real release
 # timestamps); stable minor/patch bumps automerge, majors and 0.x wait for a
 # human. minimum_release_age below no longer gates these bumps — it still
-# guards npm transitive resolution. The bot finds this ROOT config.toml via
+# guards the version resolution mise does itself (`mise use`, `mise upgrade`,
+# a consumer's fuzzy pin). The bot finds this ROOT config.toml via
 # .github/renovate.json5 (the dogfood inversion hides it from the mise
 # manager's default file patterns). Never run `mise lock` or `mise upgrade` in
 # a consumer repo: the lockfile lives in this library, and consumer-side
@@ -139,7 +126,6 @@ minimum_release_age_excludes = [
 [tools]
 "core:python" = { version = "3.15.3", lazy = true }
 
-"npm:markdownlint-cli2" = "0.25.0"
 "aqua:oven-sh/bun" = "1.5.0"
 
 "github:google/addlicense" = "1.2.0"

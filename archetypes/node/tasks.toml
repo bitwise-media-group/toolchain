@@ -31,8 +31,8 @@
 # them, so a library with no tests still has a (trivially passing) `test`
 # task — the one place the library tolerates a task that may do nothing,
 # since the script set is the repo's declaration of what applies. The
-# repo's linter and formatter own the code; bun fmt + markdownlint (common)
-# own the markdown.
+# repo's linter and formatter own the code; bun fmt + bun lint (common) own
+# the markdown.
 #
 # Mind `--no-script`: `bun check` and `bun fmt` run a package.json script of
 # the same name (`check`, `fmt`) instead of the built-in when one exists. The

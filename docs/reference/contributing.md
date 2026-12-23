@@ -12,7 +12,7 @@ toolchain/                    # this repo == the consumer's .mise/ directory
 ├── mise.lock                 # per-platform sha256 + provenance for every pin
 ├── .prettierrc.yaml          # house prose defaults, read from .mise/ by every
 ├── .prettierignore           #   consumer that does not commit its own copy
-├── .markdownlint-cli2.yaml
+├── .eslint-prose.config.mjs
 ├── common/                   # what every repo gets, whatever its language
 │   ├── tasks.toml            #   commit, license, prose fmt/lint, actionlint + zizmor,
 │   │                         #   container/helm/kustomize/shell lint, and the
@@ -127,9 +127,6 @@ Snippet paths resolve against the repo root as well as `docs/`, so a page can em
 To embed part of a file, wrap that part in named start and end section markers and reference it as `"file:name"`.
 `config.toml` does this for `[tools]` and `[vars]`; copy the marker comments from there. (Snippets strips any line
 containing a marker, even in prose, which is why they aren't spelled out on this page.)
-
-Admonitions (`!!! note`) need a four-space-indented body, which the house markdownlint config reads as an indented code
-block. `docs/.markdownlint.yaml` turns that rule off for the site's pages only.
 
 A release publishes the site to GitHub Pages through the reusable release workflow's docs job, which runs whenever a
 `zensical.toml` sits at the repo root.

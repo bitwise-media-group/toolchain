@@ -20,7 +20,7 @@ toolchain/                    # this repo == the consumer's .mise/ directory
 │                             #   (a symlink to the real .mise/mise.lock)
 ├── .prettierrc.yaml          # house prose defaults, read from .mise/ by every
 ├── .prettierignore           #   consumer that does not commit its own copy
-├── .markdownlint-cli2.yaml   #   (see "Other conventions")
+├── .eslint-prose.config.mjs  #   (see "Other conventions")
 ├── common/                   # what every repo gets, whatever its language
 │   ├── tasks.toml            #   commit, license, prose fmt/lint, actionlint + zizmor,
 │   │                         #   container/helm/kustomize/shell lint, zensical
@@ -176,7 +176,7 @@ precedes `lint` inside `pr`.
   by default, plus `--no-fund` for npm); an action repo that runs lifecycle scripts sets `node_install_flags = ""`. The
   older npm-only `npm_ci_flags` still works for npm repos but is deprecated. A bun repo pins no runtime and fills the
   contract with bun's built-ins (`bun fmt`, `bun check --no-script`, `bun build`, `bun test --coverage` → LCOV); its
-  linter owns the code, bun fmt + markdownlint own the markdown.
+  linter owns the code, bun fmt + bun lint own the markdown.
 - **python** — uv-native: `uv` (a shared pin) provisions Python from `.python-version`/`requires-python` and the project
   environment from `pyproject.toml`/`uv.lock`; ruff, pytest and pytest-cov come from the project's dev dependencies. A
   project without ruff or pytest (a docs-only site) skips those passes with a message. `build` runs `uv build` when
@@ -222,13 +222,12 @@ repo needs no `.gitignore` or `.licenseignore` change: `node_modules/` is alread
 ## Developer tools
 
 Every developer CLI (`addlicense`, `golangci-lint`, `gotestsum`, `goreleaser`, `syft`, `grype`, `cosign`, `hadolint`,
-`helm`, `kubescape`, `shellcheck`, `terraform`, `tflint`, `terraform-docs`, `actionlint`, `zizmor`, `uv`, `fnox`,
-`markdownlint-cli2`, plus `bun`, whose built-in `bun fmt` formats the prose and which markdownlint-cli2 runs on) is
-pinned in `config.toml [tools]` — exact version plus per-platform sha256 checksums (and, where the publisher provides
-it, cosign/SLSA/GitHub-attestation provenance) — locked in `mise.lock`. Tasks run with the pinned tools already on PATH
-— there is no `tools/go.mod`, no `package.json` for linters, and no tool-path plumbing anywhere. mise installs a tool
-into its shared per-machine store the first time a task needs it (verifying the checksum) and reuses it across every
-repo.
+`helm`, `kubescape`, `shellcheck`, `terraform`, `tflint`, `terraform-docs`, `actionlint`, `zizmor`, `uv`, `fnox`, plus
+`bun`, whose built-ins `bun fmt` and `bun lint` format and lint the prose) is pinned in `config.toml [tools]` — exact
+version plus per-platform sha256 checksums (and, where the publisher provides it, cosign/SLSA/GitHub-attestation
+provenance) — locked in `mise.lock`. Tasks run with the pinned tools already on PATH — there is no `tools/go.mod`, no
+`package.json` for linters, and no tool-path plumbing anywhere. mise installs a tool into its shared per-machine store
+the first time a task needs it (verifying the checksum) and reuses it across every repo.
 
 **Language runtimes are per-repo**, not fleet-wide, so each repo tracks its own version at its own cadence:
 
@@ -240,10 +239,9 @@ repo.
   `golangci-lint` in the root `[tools]` if the repo's Go outpaces the shared pin.
 - **Node repos** on bun pin nothing: the shared, always-installed `bun` is their runtime, package manager, formatter,
   type checker, bundler and test runner. npm and pnpm repos pin `node` in their root `[tools]`; the library provides
-  none. The prose gate needs no Node.js either: `bun fmt` formats natively, and the npm-backed markdownlint-cli2 runs on
-  bun (`prose.sh` puts a `node` → bun wrapper first on its own PATH only), so repos lint prose without a `package.json`
-  or Node.js. pnpm is a shared lazy pin (installed on first use); a repo may pin its own pnpm or bun version in its root
-  `[tools]`.
+  none. The prose gate needs no Node.js or npm package either: `bun fmt` and `bun lint` are bun built-ins, so repos
+  format and lint prose without a `package.json`. pnpm is a shared lazy pin (installed on first use); a repo may pin its
+  own pnpm or bun version in its root `[tools]`.
 - **Python repos** pin nothing: `uv` provisions the interpreter. A repo that wants a mise-managed Python adds `python`
   to its root `[tools]`.
 - **Swift repos** pin `swift` in their root `[tools]`; `swift format` and `llvm-cov` ship inside that toolchain.
@@ -300,10 +298,11 @@ scripts also accept the old spellings (`APP`, `APP_PKG`, …) from the environme
   archetype but terraform runs them — a node action repo whose committed `dist/` bundle must stay byte-identical to the
   build output lists `dist/**` in its `.licenseignore`.
 - **Prose is linted in every archetype, with zero per-repo config**: `fmt`/`lint` always run `bun fmt` (bun's
-  Prettier-compatible formatter) + the pinned markdownlint-cli2 over all `*.md` from the repo root, excluding generated
-  and vendored content (`CHANGELOG.md`, `node_modules/`, `.mise/`, `.venv/`, `.build/`, `.swiftpm/`, `.claude/`). The
-  house defaults are this library's own `.prettierrc.yaml` / `.prettierignore` / `.markdownlint-cli2.yaml`, read from
-  `.mise/` — a repo that commits its own copy of one of those files overrides that file wholesale.
+  Prettier-compatible formatter) + `bun lint` (its native `markdown/*` rules) over all `*.md` from the repo root,
+  excluding gitignored, generated and vendored content (`CHANGELOG.md`, `node_modules/`, `.mise/`, `.venv/`, `.build/`,
+  `.swiftpm/`, `.claude/`). The house defaults are this library's own `.prettierrc.yaml` / `.prettierignore` /
+  `.eslint-prose.config.mjs`, read from `.mise/` — a repo that commits its own copy of one of those files overrides that
+  file wholesale.
 - **GitHub Actions workflows are linted in every archetype, with zero per-repo config**: `lint` runs actionlint (syntax,
   expressions, embedded shell) and zizmor (security: injection, unpinned actions, excessive permissions, dangerous
   triggers) over `.github/workflows`, no-op where there are none. zizmor fails the gate at **low** severity and up by

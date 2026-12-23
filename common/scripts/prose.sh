@@ -3,46 +3,45 @@
 # SPDX-License-Identifier: MIT
 #
 # Prose format/check over every *.md under the current directory (the repo
-# root — the tasks run from config_root): `bun fmt` (bun's built-in,
-# Prettier-compatible formatter) for layout, markdownlint-cli2 for the rules.
-# The house defaults are the library's own .prettierrc.yaml / .prettierignore
-# / .markdownlint-cli2.yaml, read from .mise/ unless the repo carries its own
-# copy of a file, which then overrides that file wholesale. Patterns in the
-# house ignore files are deliberately unanchored — bun fmt and markdownlint
-# resolve them against the invoking repo, not against .mise/.
+# root — the tasks run from config_root), with two bun built-ins and no npm
+# package: `bun fmt` (Prettier-compatible) for layout and `bun lint` (native
+# markdown/* rules) for the rules. The house defaults are the library's own
+# .prettierrc.yaml / .prettierignore / .eslint-prose.config.mjs, read from
+# .mise/ unless the repo carries its own copy of a file, which then overrides
+# that file wholesale. Patterns in the house files are deliberately unanchored
+# — both tools resolve them against the invoking repo, not against .mise/.
+# The lint config reads .gitignore and the same prettierignore itself, so
+# both passes skip the same files.
 #
-# bun fmt runs a package.json "fmt" script instead of formatting when one
-# exists, so it always gets --no-script. markdownlint-cli2 is an npm package
-# whose aube shim `exec`s node; it runs on the pinned bun instead because the
-# script's sibling bin/ (whose `node` execs bun) goes first on PATH, resolved
-# from the script's own path rather than the cwd.
+# bun fmt and bun lint each run a package.json "fmt" / "lint" script instead
+# of the built-in when one exists, so both always get --no-script.
 #
-#   prose.sh fmt    bun fmt, then markdownlint-cli2 --fix
-#   prose.sh check  markdownlint-cli2, then bun fmt --check
+#   prose.sh fmt    bun fmt, then bun lint --fix
+#   prose.sh check  bun lint, then bun fmt --check
 set -eu
-
-bindir=$(CDPATH='' cd -- "$(dirname -- "$0")/../bin" && pwd)
-PATH="$bindir:$PATH"
-export PATH
 
 mode="${1-}"
 
-pcfg=".prettierrc.yaml";        [ -f "$pcfg" ] || pcfg=".mise/.prettierrc.yaml"
-pign=".prettierignore";         [ -f "$pign" ] || pign=".mise/.prettierignore"
-mcfg=".markdownlint-cli2.yaml"; [ -f "$mcfg" ] || mcfg=".mise/.markdownlint-cli2.yaml"
+pcfg=".prettierrc.yaml";         [ -f "$pcfg" ] || pcfg=".mise/.prettierrc.yaml"
+pign=".prettierignore";          [ -f "$pign" ] || pign=".mise/.prettierignore"
+lcfg=".eslint-prose.config.mjs"; [ -f "$lcfg" ] || lcfg=".mise/.eslint-prose.config.mjs"
 
 fmt() {
   bun fmt --no-script --config "$pcfg" --ignore-path .gitignore --ignore-path "$pign" \
     --no-error-on-unmatched-pattern "$@" "**/*.md"
 }
 
+lint() {
+  bun lint --no-script -c "$lcfg" --no-error-on-unmatched-pattern "$@" "**/*.md"
+}
+
 case "$mode" in
   fmt)
     fmt
-    markdownlint-cli2 --config "$mcfg" --fix
+    lint --fix
     ;;
   check)
-    markdownlint-cli2 --config "$mcfg"
+    lint
     fmt --check
     ;;
   *)

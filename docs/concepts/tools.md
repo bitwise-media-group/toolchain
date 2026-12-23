@@ -9,21 +9,19 @@ Each entry names the tool by an **explicit backend** and an **exact version**:
 
 ```toml
 "aqua:golangci/golangci-lint" = { version = "2.14.0", lazy = true, lazy_bins = "golangci-lint" }
-"npm:markdownlint-cli2" = "0.24.0"
+"aqua:oven-sh/bun" = "1.5.0"
 "github:google/addlicense" = "1.2.0"
 ```
 
-- **The backend is spelled out** (`aqua:`, `github:`, `npm:`, `core:`), so the trust path for each tool is pinned and
-  can't drift if mise's registry defaults change.
+- **The backend is spelled out** (`aqua:`, `github:`, `core:`), so the trust path for each tool is pinned and can't
+  drift if mise's registry defaults change.
 - **The version is exact.** Renovate bumps it, and nobody edits a range.
 - **`mise.lock` records per-platform sha256 checksums** for every pin, plus cosign, SLSA or GitHub-attestation
   provenance wherever the publisher provides it. mise verifies them on every install, and all verification is on by
   default.
 
-Every tool is a **prebuilt release binary**, except markdownlint-cli2. It's an npm package with no standalone binary, so
-mise's built-in aube installs it from the npm registry, and it runs on the bun pinned alongside it. Its shim calls
-`node`, so `prose.sh` puts a `node` wrapper that execs bun first on its own PATH; no Node.js is installed. The prose
-formatter needs no package at all: it's `bun fmt`, built into bun and compatible with Prettier.
+Every tool is a **prebuilt release binary**; nothing installs from the npm registry. The prose tools need no package at
+all: they're `bun fmt` (compatible with Prettier) and `bun lint` (native `markdown/*` rules), both built into bun.
 
 The full, current list of pins is on the [Tool pins](../reference/tool-pins.md) reference page, generated from
 `config.toml` itself.
@@ -34,8 +32,7 @@ Most pins carry `lazy = true` with `lazy_bins`. mise doesn't install a lazy tool
 something actually runs the named binary. A Python docs repo never downloads golangci-lint or terraform, and a fresh CI
 runner for a Markdown repo only fetches the prose and workflow linters.
 
-The always-installed core is small: bun (the prose formatter and markdownlint's runtime), markdownlint-cli2, addlicense,
-shellcheck, actionlint and zizmor.
+The always-installed core is small: bun (the prose formatter and linter), addlicense, shellcheck, actionlint and zizmor.
 
 ## Supply-chain guards
 
@@ -49,9 +46,8 @@ minimum_release_age = "3d"
 ```
 
 - **`lockfile = true`**: installs resolve against `mise.lock` and verify its checksums.
-- **`minimum_release_age = "3d"`**: a release must be at least three days old before mise resolves it. mise forwards
-  this into npm's transitive resolution (`--min-release-age`), so even markdownlint-cli2's transitive dependencies can't
-  pull a release younger than the cooldown. Renovate applies the same three-day `minimumReleaseAge` to the pins
+- **`minimum_release_age = "3d"`**: a release must be at least three days old before mise resolves it (`mise use`,
+  `mise upgrade`, a consumer's fuzzy pin). Renovate applies the same three-day `minimumReleaseAge` to the pins
   themselves, surfaced as the `renovate/stability-days` check.
 - **`minimum_release_age_excludes`** exempts our own first-party CLIs (`github:bitwise-media-group/dotty`, `evolve`,
   `patchy`), so a release we cut rolls out at once, and `core:go`, so toolchain security releases land promptly. mise
@@ -75,9 +71,9 @@ mise install -f "go:golang.org/x/vuln/cmd/govulncheck"
 golangci-lint, gotestsum and goreleaser stay shared, because they're prebuilt binaries not coupled to the repo's Go. A
 repo whose Go outpaces the shared golangci-lint overrides that one pin.
 
-**Node repos** pin `node` in their root `[tools]`; the library provides no `node`. The prose tools run on the shared bun
-through a `node` wrapper scoped to `prose.sh`, so it never shadows the repo's own runtime. bun is always installed and
-pnpm is a shared lazy pin; a repo can pin its own version of either.
+**Node repos** on npm or pnpm pin `node` in their root `[tools]`; the library provides no `node`. bun repos pin nothing
+and run on the shared bun. The prose tools are bun built-ins, so they never touch the repo's own runtime. bun is always
+installed and pnpm is a shared lazy pin; a repo can pin its own version of either.
 
 **Python repos** pin nothing: `uv` provisions the interpreter from `.python-version` or `requires-python`. A repo that
 wants a mise-managed Python adds `python` to its root `[tools]`.

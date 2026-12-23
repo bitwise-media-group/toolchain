@@ -27,8 +27,8 @@ Defined in `common/tasks.toml` and available in every repo.
 | `commit`          |        | cwd       | `./commit.sh` if it exists and is executable.                                                    |
 | `license`         |        | cwd       | `common/scripts/license.sh`: addlicense, inject mode.                                            |
 | `license-check`   | yes    | cwd       | `common/scripts/license.sh --check`.                                                             |
-| `fmt-prose`       | yes    | repo root | `common/scripts/prose.sh fmt`: `bun fmt`, markdownlint `--fix`.                                  |
-| `lint-prose`      | yes    | repo root | `common/scripts/prose.sh check`: markdownlint, `bun fmt --check`.                                |
+| `fmt-prose`       | yes    | repo root | `common/scripts/prose.sh fmt`: `bun fmt`, `bun lint --fix`.                                      |
+| `lint-prose`      | yes    | repo root | `common/scripts/prose.sh check`: `bun lint`, `bun fmt --check`.                                  |
 | `actionlint`      |        | repo root | `actionlint`.                                                                                    |
 | `zizmor`          |        | repo root | `zizmor --min-severity {{vars.zizmor_min_severity}} .github/workflows`.                          |
 | `lint-workflows`  | yes    | repo root | `common/scripts/lint-workflows.sh`: actionlint, then zizmor.                                     |

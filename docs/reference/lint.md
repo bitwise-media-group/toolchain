@@ -39,35 +39,44 @@ addlicense would stamp `.tf` files.
 
 ## Prose
 
-`fmt-prose` and `lint-prose` run `bun fmt` (bun's built-in, Prettier-compatible formatter) and the pinned
-markdownlint-cli2 over every `*.md`, from the repo root:
+`fmt-prose` and `lint-prose` run two bun built-ins over every `*.md`, from the repo root: `bun fmt` (a
+Prettier-compatible formatter) and `bun lint` (bun's native `markdown/*` rules). Neither needs Node.js or an npm
+package.
 
-| Mode    | Steps                                        |
-| ------- | -------------------------------------------- |
-| `fmt`   | `bun fmt`, then `markdownlint-cli2 --fix`.   |
-| `check` | `markdownlint-cli2`, then `bun fmt --check`. |
+| Mode    | Steps                               |
+| ------- | ----------------------------------- |
+| `fmt`   | `bun fmt`, then `bun lint --fix`.   |
+| `check` | `bun lint`, then `bun fmt --check`. |
 
-bun fmt reads Prettier's config and ignore files, and honours `.gitignore` as well as the prettier ignore file. It
-always runs with `--no-script`, so a repo's own package.json `fmt` script can't take its place.
+bun fmt reads Prettier's config and ignore files, and honours `.gitignore` as well as the prettier ignore file. bun lint
+reads an ESLint flat config, `.eslint-prose.config.mjs`, which skips the same files: it reads `.gitignore` and the
+prettier ignore file itself. Both always run with `--no-script`, so a repo's own package.json `fmt` or `lint` script
+can't take their place.
+
+bun runs the `markdown/*` rules natively, but only under a flat config that names the markdown language. The house file
+declares the `@eslint/markdown` plugin as a stub, which bun recognises by name, so nothing is imported or installed.
+`bun lint --rules | grep ^markdown/` lists the rules, and
+`bun lint --doctor -c .mise/.eslint-prose.config.mjs "**/*.md"` shows that they all run natively. bun lint has no
+line-length rule: `bun fmt` already wraps prose at 120 columns.
 
 ### House defaults
 
 The library's own config files are the house defaults. A consumer reads them from `.mise/` unless it commits its own
 copy of a file, which then overrides that file **wholesale**:
 
-| File                      | House setting                                                                                                                                                                                              |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.prettierrc.yaml`        | `proseWrap: always`, `printWidth: 120`.                                                                                                                                                                    |
-| `.prettierignore`         | `CHANGELOG.md`, `node_modules/`, `.mise/`, `.venv/`, `.build/`, `.swiftpm/`, `.claude/`.                                                                                                                   |
-| `.markdownlint-cli2.yaml` | All default rules; 120-column lines (tables exempt); sibling-only duplicate headings; fenced code blocks. Ignores `node_modules/`, `.mise/`, `.venv/`, `.build/`, `.swiftpm/`, `.claude/`, `CHANGELOG.md`. |
+| File                       | House setting                                                                                                                                                                                                     |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.prettierrc.yaml`         | `proseWrap: always`, `printWidth: 120`.                                                                                                                                                                           |
+| `.prettierignore`          | `CHANGELOG.md`, `node_modules/`, `.mise/`, `.venv/`, `.build/`, `.swiftpm/`, `.claude/`.                                                                                                                          |
+| `.eslint-prose.config.mjs` | Every native `markdown/*` rule as an error except `fenced-code-meta` (zensical code-block titles); duplicate headings count among siblings only. Ignores whatever `.gitignore` and the prettier ignore file list. |
 
-Patterns in the house ignore files are deliberately unanchored, because bun fmt and markdownlint resolve them against
-the invoking repo, not against `.mise/`.
+Patterns in the house ignore files are deliberately unanchored, because bun fmt and bun lint resolve them against the
+invoking repo, not against `.mise/`.
 
-??? abstract ".markdownlint-cli2.yaml"
+??? abstract ".eslint-prose.config.mjs"
 
-    ```yaml
-    --8<-- ".markdownlint-cli2.yaml"
+    ```js
+    --8<-- ".eslint-prose.config.mjs"
     ```
 
 ## GitHub Actions workflows
