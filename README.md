@@ -211,9 +211,9 @@ The node archetype drives whichever package manager the repo uses. Every node ta
    `"packageManager"`) to pick one.
 4. npm.
 
-pnpm and bun come from the shared `[tools]` pins (checksum-locked; pnpm installs lazily the first time a task needs it,
-and bun is always installed, since the prose gate runs on it), so CI needs no setup step. A repo may pin its own version
-in its root `[tools]` (`"aqua:pnpm/pnpm" = "…"`), and its root pin wins. pnpm is stopped from switching to the version
+bun comes from the shared `[tools]` pin (checksum-locked and always installed, since the prose gate runs on it), so CI
+needs no setup step; a repo may pin its own version in its root `[tools]`, and its root pin wins. The library pins no
+pnpm: a pnpm repo pins `"aqua:pnpm/pnpm" = "…"` in its root `[tools]`. pnpm is stopped from switching to the version
 `"packageManager"` names; a mismatch is only reported as a warning. The install is skipped while
 `node_modules/.toolchain-install` is newer than `package.json`, every manager's lockfile and `pnpm-workspace.yaml`. A
 repo needs no `.gitignore` or `.licenseignore` change: `node_modules/` is already ignored, and the license tasks skip
@@ -240,8 +240,8 @@ the first time a task needs it (verifying the checksum) and reuses it across eve
 - **Node repos** on bun pin nothing: the shared, always-installed `bun` is their runtime, package manager, formatter,
   type checker, bundler and test runner. npm and pnpm repos pin `node` in their root `[tools]`; the library provides
   none. The prose gate needs no Node.js or npm package either: `bun fmt` and `bun lint` are bun built-ins, so repos
-  format and lint prose without a `package.json`. pnpm is a shared lazy pin (installed on first use); a repo may pin its
-  own pnpm or bun version in its root `[tools]`.
+  format and lint prose without a `package.json`. A pnpm repo pins pnpm in its root `[tools]` too (the library pins
+  none), and any repo may pin its own bun version there.
 - **Python repos** pin nothing: `uv` provisions the interpreter. A repo that wants a mise-managed Python adds `python`
   to its root `[tools]`.
 - **Swift repos** pin `swift` in their root `[tools]`; `swift format` and `llvm-cov` ship inside that toolchain.

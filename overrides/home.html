@@ -137,7 +137,7 @@ the header and the page body via the `tabs` block; the article `content` block i
     aria-hidden because it is decorative and would otherwise be announced twice. -#}
     {% set tc_marquee = ["mise", "mise.lock", "addlicense", "bun lint", "actionlint", "zizmor",
     "shellcheck", "hadolint", "grype", "syft", "cosign", "helm", "kubescape", "golangci-lint", "gotestsum",
-    "goreleaser", "uv", "pnpm", "bun", "terraform", "tflint", "terraform-docs"] %}
+    "goreleaser", "uv", "bun", "terraform", "tflint", "terraform-docs"] %}
     <div class="tc-marquee" aria-hidden="true">
         <div class="tc-marquee__track">
             {% for i in [1, 2] %}{% for m in tc_marquee %}<span>{{ m }}</span>{% endfor %}{% endfor %}

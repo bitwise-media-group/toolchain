@@ -17,11 +17,12 @@ include .mise/archetypes/node/include.mk
 
 A bun repo pins nothing. bun is the library's always-installed pin, and it is the repo's runtime, package manager,
 formatter, type checker, bundler and test runner in one. An npm or pnpm repo still pins its own runtime in the root
-`[tools]`, because the library pins no `node`:
+`[tools]`, because the library pins no `node`, and a pnpm repo pins pnpm as well:
 
 ```toml
 [tools]
 node = "24.20.0"
+"aqua:pnpm/pnpm" = "12.30.1" # pnpm repos only
 ```
 
 The prose gate runs on the library's bun either way, so it never touches the repo's runtime.
@@ -101,9 +102,9 @@ Every node task goes through `archetypes/node/scripts/pm.sh`, which picks the pa
    `node_package_manager` (or `"packageManager"`) to pick one.
 4. **npm**.
 
-bun comes from the shared pin every repo installs, and pnpm from a shared lazy pin that installs the first time a task
-needs it. Both are checksum-locked, so CI needs no setup step. A repo may pin its own version in its root `[tools]`
-(`"aqua:pnpm/pnpm" = "…"`), and its pin wins.
+bun comes from the shared pin every repo installs; a repo may pin its own version in its root `[tools]`, and its pin
+wins. The library pins no pnpm, so a pnpm repo pins `"aqua:pnpm/pnpm"` in its root `[tools]`. Either way the manager is
+checksum-locked, so CI needs no setup step.
 
 !!! note "pnpm never self-switches"
 

@@ -27,7 +27,6 @@ built from.
 | fnox           | `aqua:jdx/fnox`                              | repo secrets via `fnox exec`; terraform's `tf-run.sh`           | yes  |
 | jq             | `aqua:jqlang/jq`                             | `go-lint` (reads govulncheck's JSON)                            | yes  |
 | kubescape      | `aqua:kubescape/kubescape`                   | `lint-helm`, `lint-kustomize`; patchy config scans (containers) | yes  |
-| pnpm           | `aqua:pnpm/pnpm`                             | node archetype (pnpm repos)                                     | yes  |
 | cosign         | `aqua:sigstore/cosign`                       | GoReleaser signing; patchy signing and provenance (containers)  | yes  |
 | buildx         | `aqua:docker/buildx`                         | patchy image builds (containers); linked into docker's plugins  |      |
 | patchy         | `github:bitwise-media-group/patchy`          | containers archetype (`patchy mirror`, `patchy build`)          | yes  |

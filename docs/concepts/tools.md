@@ -73,7 +73,7 @@ repo whose Go outpaces the shared golangci-lint overrides that one pin.
 
 **Node repos** on npm or pnpm pin `node` in their root `[tools]`; the library provides no `node`. bun repos pin nothing
 and run on the shared bun. The prose tools are bun built-ins, so they never touch the repo's own runtime. bun is always
-installed and pnpm is a shared lazy pin; a repo can pin its own version of either.
+installed, and a repo can pin its own version. The library pins no pnpm: a pnpm repo pins `"aqua:pnpm/pnpm"` itself.
 
 **Python repos** pin nothing: `uv` provisions the interpreter from `.python-version` or `requires-python`. A repo that
 wants a mise-managed Python adds `python` to its root `[tools]`.

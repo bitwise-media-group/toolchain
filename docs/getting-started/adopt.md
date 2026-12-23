@@ -48,7 +48,8 @@ The root `mise.toml` does four jobs:
     ```toml
     # mise.toml — a TypeScript library or GitHub Action on bun
     # (bun comes from the library; an npm or pnpm repo also pins
-    # node = "24.20.0" in [tools])
+    # node = "24.20.0" in [tools], and a pnpm repo
+    # "aqua:pnpm/pnpm" = "12.30.1")
 
     # [vars]
     # node_install_flags = ""   # an action repo that runs lifecycle scripts

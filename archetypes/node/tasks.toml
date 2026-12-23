@@ -8,9 +8,10 @@
 # repo (the default for new repos) pins nothing: bun — runtime, package
 # manager, formatter, type checker, bundler and test runner in one — comes
 # from the library's shared pin. An npm or pnpm repo still pins its runtime in
-# its own root [tools]:
+# its own root [tools], and a pnpm repo pins pnpm too:
 #   [tools]
 #   node = "24.20.0"            # npm / pnpm repos only
+#   "aqua:pnpm/pnpm" = "12.30.1" # pnpm repos only
 #   [task_config]
 #   includes = [".mise/common/tasks.toml", ".mise/archetypes/node/tasks.toml"]
 #
@@ -50,9 +51,9 @@
 #      pnpm-lock.yaml → pnpm, bun.lock / bun.lockb → bun (lockfiles from more
 #      than one manager fail — set node_package_manager to pick)
 #   4. npm
-# bun comes from the shared pin every repo installs, pnpm from a shared lazy
-# pin (installed on first use); both are checksum-locked, and a repo may pin
-# its own version in its root [tools]. pnpm never self-switches to the version
+# bun comes from the shared pin every repo installs (a repo may pin its own
+# version in its root [tools]); the library pins no pnpm, so a pnpm repo pins
+# it in its root [tools]. pnpm never self-switches to the version
 # "packageManager" names.
 #
 # The install runs with the node_install_flags var (--ignore-scripts by
