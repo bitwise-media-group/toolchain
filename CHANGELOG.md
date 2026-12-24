@@ -1,5 +1,48 @@
 # Changelog
 
+## [5.0.0](https://github.com/bitwise-media-group/toolchain/compare/v4.4.0...v5.0.0) (2026-12-24)
+
+
+### ⚠ BREAKING CHANGES
+
+* the `commit` mise task and make target are gone, and `pr` no longer runs ./commit.sh. Run ./commit.sh yourself after `make pr`.
+* **node:** the shared config no longer pins aqua:pnpm/pnpm; a pnpm repo must add "aqua:pnpm/pnpm" = "<version>" to its root mise.toml [tools].
+* **prose:** a repo's own .markdownlint-cli2.yaml is no longer read; carry a .eslint-prose.config.mjs to override the house markdown rules.
+
+### Features
+
+* **containers:** lazy-pin the docker CLI, buildx and compose ([e2baee6](https://github.com/bitwise-media-group/toolchain/commit/e2baee633a7101e598a3a36a91bb66193897b224))
+* **node:** stop pinning pnpm in the shared tools ([dfc352b](https://github.com/bitwise-media-group/toolchain/commit/dfc352b86ac104a71fa325c3978c0928e3dbc2ab))
+* **prose:** lint markdown with bun lint instead of markdownlint-cli2 ([f288f2f](https://github.com/bitwise-media-group/toolchain/commit/f288f2f391887817e9d3074c212ce124a52a6da4))
+* remove the commit task ([0a5eb32](https://github.com/bitwise-media-group/toolchain/commit/0a5eb32415d82b3d30cd20c65460a75dab0b005b))
+* **tools:** add tldr as a shared lazy pin ([536b7ea](https://github.com/bitwise-media-group/toolchain/commit/536b7ea273b8a3d99933ea117130a5ba5be9b788))
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#336](https://github.com/bitwise-media-group/toolchain/issues/336)) ([5872e60](https://github.com/bitwise-media-group/toolchain/commit/5872e60c64792d4fd73ee3f29c87fa439b4d9b98))
+* **deps:** lock file maintenance ([#337](https://github.com/bitwise-media-group/toolchain/issues/337)) ([dcf26c6](https://github.com/bitwise-media-group/toolchain/commit/dcf26c63dda94509419dd72e8f994fd3f09a9633))
+* **deps:** update dependency aqua:anchore/grype to v0.123.0 ([#342](https://github.com/bitwise-media-group/toolchain/issues/342)) ([6da9985](https://github.com/bitwise-media-group/toolchain/commit/6da9985a9f3f0ce9248cebc021a2d2f35fcec420))
+* **deps:** update dependency aqua:anchore/grype to v0.124.0 ([#346](https://github.com/bitwise-media-group/toolchain/issues/346)) ([10b7e62](https://github.com/bitwise-media-group/toolchain/commit/10b7e62ccec77a4fa8d92adf64ea2947779dcedc))
+* **deps:** update dependency aqua:anchore/syft to v1.58.0 ([#340](https://github.com/bitwise-media-group/toolchain/issues/340)) ([0f0d38d](https://github.com/bitwise-media-group/toolchain/commit/0f0d38dfbebac74b3d867a6f29a433f153e93676))
+* **deps:** update dependency aqua:astral-sh/uv to v0.13.15 ([#333](https://github.com/bitwise-media-group/toolchain/issues/333)) ([b7fb96e](https://github.com/bitwise-media-group/toolchain/commit/b7fb96e371bff2fc70ba09aef3960037c11dee5f))
+* **deps:** update dependency aqua:astral-sh/uv to v0.13.16 ([#339](https://github.com/bitwise-media-group/toolchain/issues/339)) ([510e489](https://github.com/bitwise-media-group/toolchain/commit/510e489d95541994ec22f19675293961719f22bc))
+* **deps:** update dependency aqua:astral-sh/uv to v0.13.17 ([#341](https://github.com/bitwise-media-group/toolchain/issues/341)) ([05cad9b](https://github.com/bitwise-media-group/toolchain/commit/05cad9b031f3a9c132017760114a5d484bfe975c))
+* **deps:** update dependency aqua:astral-sh/uv to v0.14.0 ([#349](https://github.com/bitwise-media-group/toolchain/issues/349)) ([3f3767a](https://github.com/bitwise-media-group/toolchain/commit/3f3767a1882744dbe0e6ae73129b62d5b8884a2a))
+* **deps:** update dependency aqua:google/osv-scanner to v2.8.0 ([#344](https://github.com/bitwise-media-group/toolchain/issues/344)) ([efd701d](https://github.com/bitwise-media-group/toolchain/commit/efd701d8d9ed265a9e591e90457c7e753b0815b5))
+* **deps:** update dependency aqua:hadolint/hadolint to v2.17.0 ([#352](https://github.com/bitwise-media-group/toolchain/issues/352)) ([7ede27e](https://github.com/bitwise-media-group/toolchain/commit/7ede27e7c5fe002bc9e8d3907cd058e017828916))
+* **deps:** update dependency aqua:jdx/fnox to v1.53.0 ([#338](https://github.com/bitwise-media-group/toolchain/issues/338)) ([e303073](https://github.com/bitwise-media-group/toolchain/commit/e303073dee0bc808531afba43cd9544bc3fad118))
+* **deps:** update dependency aqua:jdx/fnox to v1.54.0 ([#353](https://github.com/bitwise-media-group/toolchain/issues/353)) ([01f04bd](https://github.com/bitwise-media-group/toolchain/commit/01f04bd156c6f44d03dae6da1248ef04c9a706b0))
+* **deps:** update dependency aqua:kubescape/kubescape to v4.0.23 ([#347](https://github.com/bitwise-media-group/toolchain/issues/347)) ([f4685d1](https://github.com/bitwise-media-group/toolchain/commit/f4685d121b96dd521d908aa5b403efb8aab9e511))
+* **deps:** update dependency aqua:mikefarah/yq to v4.55.1 ([#335](https://github.com/bitwise-media-group/toolchain/issues/335)) ([e6303d1](https://github.com/bitwise-media-group/toolchain/commit/e6303d1d78e5f0daa54267c6fc2ba77e2c6cabfb))
+* **deps:** update dependency aqua:oven-sh/bun to v1.5.0 ([47b034a](https://github.com/bitwise-media-group/toolchain/commit/47b034a2215e073987787f64fefd77e12676756a))
+* **deps:** update dependency aqua:pnpm/pnpm to v12.30.0 ([#343](https://github.com/bitwise-media-group/toolchain/issues/343)) ([558a4e8](https://github.com/bitwise-media-group/toolchain/commit/558a4e821e6909ba0ff054088fa21c83f739a1ca))
+* **deps:** update dependency aqua:pnpm/pnpm to v12.30.1 ([#345](https://github.com/bitwise-media-group/toolchain/issues/345)) ([42f1768](https://github.com/bitwise-media-group/toolchain/commit/42f17685eaeddb63189afb9523ae787134e90f2e))
+* **deps:** update dependency aqua:sigstore/cosign to v3.1.7 ([#348](https://github.com/bitwise-media-group/toolchain/issues/348)) ([669bb10](https://github.com/bitwise-media-group/toolchain/commit/669bb1007c1b763d1be48a1725a1bde8455ffffd))
+* **deps:** update dependency github:bitwise-media-group/patchy to v0.16.4 ([#358](https://github.com/bitwise-media-group/toolchain/issues/358)) ([be01c33](https://github.com/bitwise-media-group/toolchain/commit/be01c3354b7f6a78b86ca3b3470ca4001ca59e97))
+* **deps:** update dependency github:bitwise-media-group/tldr to v0.1.1 ([#359](https://github.com/bitwise-media-group/toolchain/issues/359)) ([3fe8a18](https://github.com/bitwise-media-group/toolchain/commit/3fe8a1879384a47fd512b784c35892d73c88aba7))
+* **deps:** update dependency npm:markdownlint-cli2 to v0.25.0 ([#350](https://github.com/bitwise-media-group/toolchain/issues/350)) ([56a095a](https://github.com/bitwise-media-group/toolchain/commit/56a095a9d89473b1bcac7268abc3f0f3fbc6139f))
+
 ## [4.4.0](https://github.com/bitwise-media-group/toolchain/compare/v4.3.2...v4.4.0) (2026-12-15)
 
 
