@@ -155,7 +155,7 @@ minimum_release_age_excludes = [
 "aqua:docker/compose" = { version = "5.8.1", lazy = true, lazy_bins = "docker-compose", postinstall = 'ln -sf docker-cli-plugin-docker-compose "$MISE_TOOL_INSTALL_PATH/docker-compose" && dir="${DOCKER_CONFIG:-$HOME/.docker}/cli-plugins" && mkdir -p "$dir" && ln -sf "$MISE_TOOL_INSTALL_PATH/docker-cli-plugin-docker-compose" "$dir/docker-compose"' }
 "aqua:golangci/golangci-lint" = { version = "2.16.0", lazy = true, lazy_bins = "golangci-lint" }
 "aqua:google/go-containerregistry" = { version = "0.22.1", lazy = true, lazy_bins = "crane" }
-"aqua:google/osv-scanner" = { version = "2.8.0", lazy = true, lazy_bins = ["osv-scanner"] }
+"aqua:google/osv-scanner" = { version = "2.8.1", lazy = true, lazy_bins = ["osv-scanner"] }
 "aqua:goreleaser/goreleaser" = { version = "2.20.6", lazy = true, lazy_bins = "goreleaser" }
 "aqua:gotestyourself/gotestsum" = { version = "1.13.0", lazy = true, lazy_bins = "gotestsum" }
 "aqua:hadolint/hadolint" = { version = "2.17.0", lazy = true, lazy_bins = "hadolint" }
