@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.0.1](https://github.com/bitwise-media-group/toolchain/compare/v5.0.0...v5.0.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#360](https://github.com/bitwise-media-group/toolchain/issues/360)) ([a9d9a59](https://github.com/bitwise-media-group/toolchain/commit/a9d9a5919a7593ded1e49cc273ef34214ba279a3))
+* **deps:** update dependency aqua:google/osv-scanner to v2.8.1 ([#362](https://github.com/bitwise-media-group/toolchain/issues/362)) ([9a422ba](https://github.com/bitwise-media-group/toolchain/commit/9a422ba3922a52bed0dd63f484024ddd38a33f10))
+* **deps:** update dependency aqua:goreleaser/goreleaser to v2.20.7 ([#363](https://github.com/bitwise-media-group/toolchain/issues/363)) ([704f67b](https://github.com/bitwise-media-group/toolchain/commit/704f67b25a507675521ab293721a2cd27c2b839d))
+
 ## [5.0.0](https://github.com/bitwise-media-group/toolchain/compare/v4.4.0...v5.0.0) (2026-12-24)
 
 
