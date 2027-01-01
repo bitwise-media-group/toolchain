@@ -304,27 +304,27 @@ checksum = "sha256:f9159afca8952e25e7fd4f9b74b07cb402b11a6c38c5366f930cfd2ef27f5
 url = "https://get.helm.sh/helm-v4.3.3-darwin-arm64.tar.gz"
 
 [[tools."aqua:jdx/fnox"]]
-version = "1.56.0"
+version = "1.57.0"
 backend = "aqua:jdx/fnox"
-specifiers = ["1.56.0"]
+specifiers = ["1.57.0"]
 
 [tools."aqua:jdx/fnox"."platforms.linux-arm64"]
-checksum = "sha256:db1042124878b6cf2c896645f39663e6aa7f20c5438b0f175217af8077b55d5c"
+checksum = "sha256:6f74365c2061e9b8780d0d8a192d7a59d92cc4ed2407dc51dca1f8357d905e6d"
 checksum_source = "mise-versions"
-url = "https://github.com/jdx/fnox/releases/download/v1.56.0/fnox-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/jdx/fnox/releases/assets/961633973"
+url = "https://github.com/jdx/fnox/releases/download/v1.57.0/fnox-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/jdx/fnox/releases/assets/962992652"
 
 [tools."aqua:jdx/fnox"."platforms.linux-x64"]
-checksum = "sha256:856e1833cc920e60260e4e7e6adf23a9f81819476902184b2e6dc7783c0c7e8e"
+checksum = "sha256:802e3131c507aa9edcfccd08bdec4ec342f5d83a27b83a252056e314ac1eb980"
 checksum_source = "mise-versions"
-url = "https://github.com/jdx/fnox/releases/download/v1.56.0/fnox-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/jdx/fnox/releases/assets/961634366"
+url = "https://github.com/jdx/fnox/releases/download/v1.57.0/fnox-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/jdx/fnox/releases/assets/962992970"
 
 [tools."aqua:jdx/fnox"."platforms.macos-arm64"]
-checksum = "sha256:b218b0352bc66e1610ee745216215babe63cfb2b68d87f9936ecd316415e391b"
+checksum = "sha256:2f8117dcb6ffb35ccdab11cf5f2d0eee5b541b3235a52c68ffc9dcd1628eca65"
 checksum_source = "mise-versions"
-url = "https://github.com/jdx/fnox/releases/download/v1.56.0/fnox-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/jdx/fnox/releases/assets/961633974"
+url = "https://github.com/jdx/fnox/releases/download/v1.57.0/fnox-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/jdx/fnox/releases/assets/962992651"
 
 [[tools."aqua:jqlang/jq"]]
 version = "1.8.2"
