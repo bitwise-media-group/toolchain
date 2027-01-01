@@ -146,7 +146,7 @@ minimum_release_age_excludes = [
 "aqua:koalaman/shellcheck" = "0.12.0"
 "aqua:oven-sh/bun" = "1.5.0"
 "aqua:rhysd/actionlint" = "1.7.12"
-"aqua:zizmorcore/zizmor" = "1.33.1"
+"aqua:zizmorcore/zizmor" = "1.34.0"
 "aqua:anchore/grype" = { version = "0.124.0", lazy = true, lazy_bins = "grype" }
 "aqua:anchore/syft" = { version = "1.58.0", lazy = true, lazy_bins = "syft" }
 "aqua:astral-sh/uv" = { version = "0.14.0", lazy = true, lazy_bins = "uv" }
