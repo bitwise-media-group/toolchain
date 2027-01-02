@@ -1,5 +1,26 @@
 # Changelog
 
+## [5.0.1](https://github.com/bitwise-media-group/toolchain/compare/v5.0.0...v5.0.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#360](https://github.com/bitwise-media-group/toolchain/issues/360)) ([a9d9a59](https://github.com/bitwise-media-group/toolchain/commit/a9d9a5919a7593ded1e49cc273ef34214ba279a3))
+* **deps:** lock file maintenance ([#364](https://github.com/bitwise-media-group/toolchain/issues/364)) ([8aaebee](https://github.com/bitwise-media-group/toolchain/commit/8aaebeeea211b57366b3b5de61ea9f7218a38753))
+* **deps:** lock file maintenance ([#373](https://github.com/bitwise-media-group/toolchain/issues/373)) ([28f801f](https://github.com/bitwise-media-group/toolchain/commit/28f801fdfe46f2eeeef14a8bf9c344360f7b9128))
+* **deps:** update dependency aqua:google/osv-scanner to v2.8.1 ([#362](https://github.com/bitwise-media-group/toolchain/issues/362)) ([9a422ba](https://github.com/bitwise-media-group/toolchain/commit/9a422ba3922a52bed0dd63f484024ddd38a33f10))
+* **deps:** update dependency aqua:goreleaser/goreleaser to v2.20.7 ([#363](https://github.com/bitwise-media-group/toolchain/issues/363)) ([704f67b](https://github.com/bitwise-media-group/toolchain/commit/704f67b25a507675521ab293721a2cd27c2b839d))
+* **deps:** update dependency aqua:hadolint/hadolint to v2.18.0 ([#367](https://github.com/bitwise-media-group/toolchain/issues/367)) ([e95ddf1](https://github.com/bitwise-media-group/toolchain/commit/e95ddf135b9dddffc6d501a6ff9015e3ee47dcb0))
+* **deps:** update dependency aqua:hadolint/hadolint to v2.19.0 ([#370](https://github.com/bitwise-media-group/toolchain/issues/370)) ([14367e6](https://github.com/bitwise-media-group/toolchain/commit/14367e649a721e84c8708a3674afc7df6fd002a9))
+* **deps:** update dependency aqua:jdx/fnox to v1.55.0 ([#365](https://github.com/bitwise-media-group/toolchain/issues/365)) ([61feb8c](https://github.com/bitwise-media-group/toolchain/commit/61feb8c2f18b8485ca46b282e07ac3863c2a9208))
+* **deps:** update dependency aqua:jdx/fnox to v1.56.0 ([#368](https://github.com/bitwise-media-group/toolchain/issues/368)) ([53424c1](https://github.com/bitwise-media-group/toolchain/commit/53424c1e4024dc75f6ce503e4aa3c1cac6402491))
+* **deps:** update dependency aqua:jdx/fnox to v1.57.0 ([#369](https://github.com/bitwise-media-group/toolchain/issues/369)) ([da7def6](https://github.com/bitwise-media-group/toolchain/commit/da7def6bdd2db8005405c953abbe37d65266da47))
+* **deps:** update dependency aqua:jdx/fnox to v1.58.0 ([#371](https://github.com/bitwise-media-group/toolchain/issues/371)) ([e6ccd26](https://github.com/bitwise-media-group/toolchain/commit/e6ccd26899d75394ec99b10537ab986d25b868ac))
+* **deps:** update dependency aqua:zizmorcore/zizmor to v1.34.0 ([#372](https://github.com/bitwise-media-group/toolchain/issues/372)) ([7c65b8c](https://github.com/bitwise-media-group/toolchain/commit/7c65b8c64aec33fc8d9bfd096838c2de13533086))
+* **deps:** update dependency github:bitwise-media-group/patchy to v0.16.5 ([#366](https://github.com/bitwise-media-group/toolchain/issues/366)) ([bd64237](https://github.com/bitwise-media-group/toolchain/commit/bd642375219107a8b6805c651a7d89786dbb2bfd))
+* **deps:** update dependency github:bitwise-media-group/patchy to v0.16.6 ([#375](https://github.com/bitwise-media-group/toolchain/issues/375)) ([0578887](https://github.com/bitwise-media-group/toolchain/commit/05788873b8e8e5bfdca32adc1a1bb1ec9926814c))
+* **deps:** update dependency github:controlplaneio-fluxcd/flux-operator to v0.66.0 ([#376](https://github.com/bitwise-media-group/toolchain/issues/376)) ([dad92a6](https://github.com/bitwise-media-group/toolchain/commit/dad92a61c742ba8f320ea992e1e6541ac1e2a3d4))
+
 ## [5.0.0](https://github.com/bitwise-media-group/toolchain/compare/v4.4.0...v5.0.0) (2026-12-24)
 
 
