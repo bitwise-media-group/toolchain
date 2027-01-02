@@ -602,29 +602,29 @@ url_api = "https://api.github.com/repos/zizmorcore/zizmor/releases/assets/966938
 provenance = "github-attestations"
 
 [[tools."github:bitwise-media-group/patchy"]]
-version = "0.16.5"
+version = "0.16.6"
 backend = "github:bitwise-media-group/patchy"
-specifiers = ["v0.16.5"]
+specifiers = ["v0.16.6"]
 
 [tools."github:bitwise-media-group/patchy".options]
 matching = "patchy-cli"
 
 [tools."github:bitwise-media-group/patchy"."platforms.linux-arm64"]
-checksum = "sha256:8e7e47cd09cc728e5b22cafdb6ebf7abbbb49870b6dc897b824ff862e8d69b73"
-url = "https://github.com/bitwise-media-group/patchy/releases/download/v0.16.5/patchy-cli_0.16.5_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/bitwise-media-group/patchy/releases/assets/968735789"
+checksum = "sha256:1d22c3c87ec5471bdbda2ace0105fde531ef959ab7c79bdf4d6ac7fee58095d8"
+url = "https://github.com/bitwise-media-group/patchy/releases/download/v0.16.6/patchy-cli_0.16.6_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/bitwise-media-group/patchy/releases/assets/989914516"
 provenance = "github-attestations"
 
 [tools."github:bitwise-media-group/patchy"."platforms.linux-x64"]
-checksum = "sha256:5d242f66a067ecd911e007f6a8c71dd29863606a4604e25524b69c1215351ebe"
-url = "https://github.com/bitwise-media-group/patchy/releases/download/v0.16.5/patchy-cli_0.16.5_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/bitwise-media-group/patchy/releases/assets/968736042"
+checksum = "sha256:7ef56e324848e81fc16042f4d7818c7bd9e308fb2cc5be187ebcf62201581f70"
+url = "https://github.com/bitwise-media-group/patchy/releases/download/v0.16.6/patchy-cli_0.16.6_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/bitwise-media-group/patchy/releases/assets/989914735"
 provenance = "github-attestations"
 
 [tools."github:bitwise-media-group/patchy"."platforms.macos-arm64"]
-checksum = "sha256:27b902c258ada392c4c0113062d0e6ae6a8b6d72a09458cac1b28e8196806685"
-url = "https://github.com/bitwise-media-group/patchy/releases/download/v0.16.5/patchy-cli_0.16.5_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/bitwise-media-group/patchy/releases/assets/968736016"
+checksum = "sha256:cfbfffd1318653f9f7142b9e8836edc37694e37c4ca1b59362182dcabc80f020"
+url = "https://github.com/bitwise-media-group/patchy/releases/download/v0.16.6/patchy-cli_0.16.6_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/bitwise-media-group/patchy/releases/assets/989914674"
 provenance = "github-attestations"
 
 [[tools."github:bitwise-media-group/tldr"]]
